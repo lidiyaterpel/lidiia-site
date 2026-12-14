@@ -90,6 +90,8 @@ h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:12px 0 10px;letter-spa
 .shot{display:block;height:420px;margin:-18px -18px 2px;overflow:hidden;border-radius:15px 15px 0 0;background:#f1ece4;border-bottom:1px solid var(--line)}
 .shot.none{display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:600;font-size:14px;text-decoration:none}
 .shot iframe{display:block;width:100%;height:760px;border:0}
+.shot.yt{height:auto;aspect-ratio:16/9;background:#000}
+.shot.yt iframe{height:100%}
 .cat{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .cat i{width:8px;height:8px;border-radius:50%;display:block}
 h3{margin:0;font-size:18.5px;line-height:1.25;letter-spacing:-.01em;font-weight:670}
@@ -341,7 +343,8 @@ function card(a) {
     (a.posts.length > 1 ? 'Post ' + (i + 1) : 'See post') + '</a>').join('');
   const first = (a.posts || []).find(p => !NOEMBED.has(p));
   d.innerHTML =
-    (first ? '<div class="shot" data-code="' + esc(first) + '"></div>' :
+    (a.yt ? '<div class="shot yt" data-yt="' + esc(a.yt) + '"></div>' :
+     first ? '<div class="shot" data-code="' + esc(first) + '"></div>' :
       (a.posts || []).length ? '<a class="shot none" target="_blank" rel="noopener" href="https://www.instagram.com/p/' + a.posts[0] + '/?hl=en">Watch on Instagram &rarr;</a>' : '') +
     '<div class="cat" style="color:' + c.color + '"><i style="background:' + c.color + '"></i>' + c.label + '</div>' +
     '<h3>' + esc(a.t) + '</h3>' +
@@ -367,7 +370,7 @@ function card(a) {
   new ResizeObserver(() => {
     if (!d.classList.contains('open') && note.clientHeight) more.hidden = !a.src && note.scrollHeight <= note.clientHeight + 1;
   }).observe(note);
-  const shot = d.querySelector('.shot[data-code]');
+  const shot = d.querySelector('.shot[data-code], .shot[data-yt]');
   if (shot) seen.observe(shot);
   return d;
 }
@@ -377,6 +380,14 @@ const seen = new IntersectionObserver(entries => entries.forEach(en => {
   if (!en.isIntersecting) return;
   seen.unobserve(en.target);
   const f = document.createElement('iframe');
+  if (en.target.dataset.yt) {   // official film trailer
+    f.src = 'https://www.youtube-nocookie.com/embed/' + en.target.dataset.yt + '?rel=0';
+    f.title = 'Official trailer';
+    f.allow = 'encrypted-media; picture-in-picture; fullscreen';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    en.target.appendChild(f);
+    return;
+  }
   f.src = 'https://www.instagram.com/p/' + en.target.dataset.code + '/embed/?hl=en';
   f.title = 'Instagram post preview';
   f.setAttribute('scrolling', 'no');
