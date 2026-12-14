@@ -726,7 +726,8 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "free"
+   "cost": "free",
+   "hidden": true
   },
   {
    "t": "Free outdoor movies at Oculus Plaza",
@@ -742,7 +743,8 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "free"
+   "cost": "free",
+   "hidden": true
   },
   {
    "t": "Rooftop movie nights",
@@ -758,7 +760,8 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "hidden": true
   },
   {
    "t": "MindTravel: piano and meditation in Central Park",

@@ -11,6 +11,7 @@ OUT = sys.argv[2] if len(sys.argv) > 2 else '.'
 
 db = json.load(open(SRC))
 items, CATS, MAIL = db['items'], db['cats'], db.get('mail', '')
+items = [i for i in items if not i.get('hidden')]   # off season: kept in the data, not shown
 PHONE = db.get('phone', '')          # E.164, e.g. +16506295399. Empty = friend picks the recipient.
 WA = PHONE.lstrip('+')
 
