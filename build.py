@@ -33,6 +33,14 @@ TPL = r"""<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NYC with Lidiya: the list</title>
 <meta name="description" content="Things to do in and around New York. Pick what you want and tell me you want to go.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lidiia.com/nyc/">
+<meta property="og:title" content="NYC with Lidiya: the list">
+<meta property="og:description" content="Things to do in and around New York. Pick yours and let's go.">
+<meta property="og:image" content="https://lidiia.com/nyc/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{
   --bg:#faf7f2; --card:#fff; --ink:#1c1a17; --muted:#7b746a; --line:#e8e1d6;
