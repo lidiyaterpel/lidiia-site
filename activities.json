@@ -446,7 +446,7 @@
    "c": "bars",
    "area": "Williamsburg, Brooklyn",
    "addr": "",
-   "note": "The single most-saved place on your list, with five separate posts. Daytime rooftop party with a DJ, sunsets, recurring events that often sell out.",
+   "note": "Daytime rooftop party with a DJ, sunsets, recurring events that often sell out.",
    "price": "approx. $20 to 50 entry, drinks extra",
    "posts": [
     "DbGrU6ZKw8h",
@@ -459,7 +459,8 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "hidden": "spring"
   },
   {
    "t": "Riva Sunset: “best rooftop in the city”",
