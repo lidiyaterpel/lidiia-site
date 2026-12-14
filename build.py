@@ -233,7 +233,7 @@ h1,h3{font-family:ui-serif,'New York',Georgia,'Times New Roman',serif}
   <div class="n">&#9829; <span id="pn">0</span> saved<small>Keep picking. Send when you're done.</small><small id="pl" hidden></small></div>
   <div class="grow"></div>
   <button class="btn ghost" id="clearBtn">Clear</button>
-  <button class="btn" id="bookBtn">I'm done, send my list &rarr;</button>
+  <button class="btn" id="bookBtn">I'm done, send to Lidiya &rarr;</button>
 </div></div>
 
 <div class="mask" id="mask"><div class="modal">
