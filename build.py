@@ -193,6 +193,32 @@ h1,h3{font-family:ui-serif,'New York',Georgia,'Times New Roman',serif}
 #pl{display:none!important}
 .barin .btn{flex:1 1 auto;padding:11px 14px}
 }
+.swbtn{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:35;border:0;border-radius:999px;padding:14px 24px;font:700 16px inherit;font-family:inherit;background:linear-gradient(135deg,#e0245e,#c2410c);color:#fff;box-shadow:0 10px 26px rgba(194,65,12,.35);cursor:pointer;white-space:nowrap}
+body:has(.bar.show) .swbtn{bottom:110px}
+.sw{position:fixed;inset:0;z-index:45;background:var(--bg);display:none;flex-direction:column;padding:12px 16px 18px;overscroll-behavior:contain}
+.sw.show{display:flex}
+.swhead,.swbody,.swact{width:100%;max-width:420px;margin:0 auto}
+.swhead{display:flex;justify-content:space-between;align-items:center;font-weight:700;padding-bottom:10px}
+.swhead button{border:0;background:none;font:600 15px inherit;font-family:inherit;color:var(--accent);cursor:pointer;padding:6px 0}
+.swbody{flex:1;min-height:0;position:relative}
+.swcard{position:absolute;inset:0;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;touch-action:none;user-select:none;cursor:grab}
+.swmedia{flex:1;min-height:0;position:relative;overflow:hidden;background:#f1ece4;display:flex;align-items:center;justify-content:center;font-size:84px}
+.swmedia iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.swcatch{position:absolute;inset:0;z-index:2}
+.swplay{position:absolute;right:12px;bottom:12px;z-index:3;border:0;border-radius:999px;padding:9px 14px;font:700 13px inherit;font-family:inherit;background:rgba(28,26,23,.8);color:#fff;cursor:pointer}
+.swinfo{padding:14px 16px 16px}
+.swinfo h3{font-size:21px;margin:0 0 4px}
+.swinfo .meta{margin-bottom:8px}
+.swinfo p{margin:8px 0 0;font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.swstamp{position:absolute;top:18px;z-index:4;border:4px solid;border-radius:12px;padding:4px 14px;font-weight:800;font-size:26px;background:rgba(255,255,255,.9);opacity:0}
+.swstamp.yes{left:16px;color:#e0245e;transform:rotate(-12deg)}
+.swstamp.no{right:16px;color:#57534e;transform:rotate(12deg)}
+.swact{display:flex;justify-content:center;align-items:center;gap:22px;padding-top:14px}
+.swact button{border:1px solid var(--line);background:#fff;border-radius:50%;width:64px;height:64px;font-size:26px;cursor:pointer;box-shadow:var(--shadow);color:var(--ink)}
+.swact button.like{background:#e0245e;border-color:#e0245e;color:#fff}
+.swact button.back{width:48px;height:48px;font-size:19px}
+.swend{text-align:center;padding:60px 10px}
+.swend .btn{margin-top:18px}
 </style>
 </head>
 <body>
@@ -270,6 +296,12 @@ h1,h3{font-family:ui-serif,'New York',Georgia,'Times New Roman',serif}
 
 <div class="toast" id="toast"></div>
 
+<button type="button" class="swbtn" id="swOpen">&#128152; Swipe to pick</button>
+<div class="sw" id="sw" role="dialog" aria-label="Swipe to pick">
+  <div class="swhead"><button type="button" id="swClose">&larr; List</button><span id="swCount"></span></div>
+  <div class="swbody" id="swBody"></div>
+  <div class="swact" id="swAct"><button type="button" class="back" id="swUndo" aria-label="Undo">&#8630;</button><button type="button" id="swNo" aria-label="Skip">&#10005;</button><button type="button" class="like" id="swYes" aria-label="Save">&#9829;</button></div>
+</div>
 <script>
 const DATA = __DATA__;
 const NOEMBED = new Set(__NOEMBED__);  // authors who switched off embedding
@@ -477,6 +509,76 @@ el('mailBtn').onclick = () => {
 };
 el('waBtn').onclick = () => window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(buildMsg()), '_blank');
 el('smsBtn').onclick = () => { window.location.href = 'sms:' + SMS + '?&body=' + encodeURIComponent(buildMsg()); };
+
+// Swipe mode: one idea at a time, right saves, left skips. Follows the current filter.
+const EMOJI = {food:'☕', bars:'🍸', events:'🎟️', film:'🎬', art:'🎨', outdoors:'🌳', trips:'🚗'};
+let deck = [], at = 0, history = [];
+function swOpen() {
+  deck = DATA.filter(a => matches(a) && !picked.has(a.id));
+  for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+  at = 0; history = [];
+  el('sw').classList.add('show'); document.body.style.overflow = 'hidden'; swShow();
+}
+function swClose() { el('sw').classList.remove('show'); el('swBody').innerHTML = ''; document.body.style.overflow = ''; }
+function swShow() {
+  const body = el('swBody'), a = deck[at];
+  el('swCount').textContent = '♥ ' + picked.size + ' saved';
+  el('swUndo').disabled = !history.length;
+  el('swYes').hidden = el('swNo').hidden = !a;
+  if (!a) {
+    body.innerHTML = '<div class="swend"><h3>That is everything here</h3><p>' + (picked.size ? 'You saved ' + picked.size + '.' : 'Nothing saved yet.') + '</p>' +
+      (picked.size ? '<button type="button" class="btn" id="swSend">Send to Lidiya &rarr;</button>' : '') + '</div>';
+    const b = el('swSend'); if (b) b.onclick = () => { swClose(); el('bookBtn').click(); };
+    return;
+  }
+  const code = (a.posts || []).find(p => !NOEMBED.has(p));
+  const src = a.yt ? 'https://www.youtube-nocookie.com/embed/' + a.yt + '?rel=0' : code ? 'https://www.instagram.com/p/' + code + '/embed/?hl=en' : '';
+  const d = document.createElement('div');
+  d.className = 'swcard';
+  d.innerHTML = '<span class="swstamp yes">SAVE</span><span class="swstamp no">SKIP</span><div class="swmedia">' +
+    (src ? '<iframe src="' + esc(src) + '" scrolling="no" title="Preview" allow="encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="swcatch"></div><button type="button" class="swplay">&#9654; Watch</button>' : (EMOJI[a.c] || '✨')) +
+    '</div><div class="swinfo"><h3>' + esc(a.t) + '</h3><div class="meta">' + (a.area ? '<span>📍 ' + esc(a.area) + '</span>' : '') + '</div>' + costBadge(a) + '<p>' + esc(a.note) + '</p></div>';
+  body.innerHTML = ''; body.appendChild(d);
+  const play = d.querySelector('.swplay');
+  if (play) { play.onpointerdown = e => e.stopPropagation(); play.onclick = () => { d.querySelector('.swcatch').remove(); play.remove(); }; }
+  let x0 = null, dx = 0;
+  const stamp = v => { d.querySelector('.swstamp.yes').style.opacity = Math.max(0, v / 90); d.querySelector('.swstamp.no').style.opacity = Math.max(0, -v / 90); };
+  d.onpointerdown = e => { x0 = e.clientX; dx = 0; d.style.transition = ''; d.setPointerCapture(e.pointerId); };
+  d.onpointermove = e => { if (x0 === null) return; dx = e.clientX - x0; d.style.transform = 'translateX(' + dx + 'px) rotate(' + dx / 22 + 'deg)'; stamp(dx); };
+  d.onpointerup = d.onpointercancel = e => {
+    if (x0 === null) return; x0 = null;
+    if (e.type === 'pointerup' && Math.abs(dx) > 90) return swDecide(dx > 0);
+    d.style.transition = 'transform .2s'; d.style.transform = ''; stamp(0);
+  };
+}
+let swBusy = false;
+function swDecide(yes) {
+  const a = deck[at], d = el('swBody').querySelector('.swcard');
+  if (!a || !d || swBusy) return;
+  swBusy = true;
+  d.querySelector('.swstamp.' + (yes ? 'yes' : 'no')).style.opacity = 1;
+  d.style.transition = 'transform .25s, opacity .25s';
+  d.style.transform = 'translateX(' + (yes ? 120 : -120) + '%) rotate(' + (yes ? 14 : -14) + 'deg)';
+  d.style.opacity = 0;
+  if (yes) { picked.add(a.id); render(); }
+  history.push({yes, id: a.id}); at++;
+  setTimeout(() => { swBusy = false; if (el('sw').classList.contains('show')) swShow(); }, 250);
+}
+el('swOpen').onclick = swOpen;
+el('swClose').onclick = swClose;
+el('swYes').onclick = () => swDecide(true);
+el('swNo').onclick = () => swDecide(false);
+el('swUndo').onclick = () => {
+  const h = history.pop(); if (!h || swBusy) return;
+  if (h.yes) { picked.delete(h.id); render(); }
+  at--; swShow();
+};
+addEventListener('keydown', e => {
+  if (!el('sw').classList.contains('show')) return;
+  if (e.key === 'Escape') swClose();
+  if (e.key === 'ArrowRight') swDecide(true);
+  if (e.key === 'ArrowLeft') swDecide(false);
+});
 
 render();
 </script>

@@ -2840,6 +2840,22 @@
    "with": "",
    "when": "",
    "cost": "paid"
+  },
+  {
+   "t": "The Salon: art evenings in private homes",
+   "c": "art",
+   "area": "New York (also Paris and London)",
+   "addr": "",
+   "note": "Invite-only contemporary art evenings hosted in private homes. Request an invitation first and check when they're next in town.",
+   "price": "",
+   "posts": [
+    "DNAzyIyu61F"
+   ],
+   "src": "",
+   "status": "open",
+   "with": "",
+   "when": "",
+   "cost": "check"
   }
  ],
  "noembed": [
