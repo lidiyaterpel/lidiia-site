@@ -12,6 +12,10 @@
    "label": "Events & experiences",
    "color": "#0ea5e9"
   },
+  "film": {
+   "label": "Movies & premieres",
+   "color": "#be123c"
+  },
   "art": {
    "label": "Art & museums",
    "color": "#db2777"
@@ -606,8 +610,109 @@
    "cost": "paid"
   },
   {
+   "t": "Dune: Part Three",
+   "c": "film",
+   "area": "Cinemas across NYC",
+   "addr": "",
+   "note": "Opens Friday, December 18. The third Dune film, directed by Denis Villeneuve. Best on the biggest screen you can find.",
+   "price": "approx. $18 to 30",
+   "posts": [
+    "DgVhY4pCLze",
+    "DgkLuTTCNfo",
+    "DgNciYWR6Vw"
+   ],
+   "src": "",
+   "status": "open",
+   "with": "",
+   "when": "",
+   "cost": "paid"
+  },
+  {
+   "t": "Avengers: Doomsday",
+   "c": "film",
+   "area": "Cinemas across NYC",
+   "addr": "",
+   "note": "Opens Friday, December 18, the same day as Dune.",
+   "price": "approx. $18 to 30",
+   "posts": [
+    "DgkLuTTCNfo"
+   ],
+   "src": "",
+   "status": "open",
+   "with": "",
+   "when": "",
+   "cost": "paid"
+  },
+  {
+   "t": "The Debut",
+   "c": "film",
+   "area": "Cinemas across NYC",
+   "addr": "",
+   "note": "Jesse Eisenberg's community theater comedy with Julianne Moore and Paul Giamatti. In select theaters from December 11, everywhere from December 25.",
+   "price": "approx. $18 to 30",
+   "posts": [
+    "DgkLuTTCNfo"
+   ],
+   "src": "",
+   "status": "open",
+   "with": "",
+   "when": "",
+   "cost": "paid"
+  },
+  {
+   "t": "Behemoth!",
+   "c": "film",
+   "area": "Cinemas across NYC",
+   "addr": "",
+   "note": "A musical drama with Pedro Pascal. In theaters since December 4, so check showtimes before it leaves.",
+   "price": "approx. $18 to 30",
+   "posts": [
+    "DgVhY4pCLze",
+    "DgkLuTTCNfo"
+   ],
+   "src": "",
+   "status": "open",
+   "with": "",
+   "when": "",
+   "cost": "paid"
+  },
+  {
+   "t": "Fatherland",
+   "c": "film",
+   "area": "Cinemas across NYC",
+   "addr": "",
+   "note": "Pawel Pawlikowski's drama about Thomas Mann returning to Germany, with Sandra Hüller. Opened in New York on October 23, so check where it is still playing.",
+   "price": "approx. $18 to 30",
+   "posts": [
+    "DgVhY4pCLze",
+    "DgkLuTTCNfo"
+   ],
+   "src": "",
+   "status": "open",
+   "with": "",
+   "when": "",
+   "cost": "paid"
+  },
+  {
+   "t": "Home Alone on a big screen",
+   "c": "film",
+   "area": "Cinemas across NYC",
+   "addr": "",
+   "note": "The classic Christmas movie, in a beautiful old cinema. Holiday screenings sell out, so check dates and book ahead.",
+   "price": "",
+   "posts": [
+    "Dgz5G0dgGuT"
+   ],
+   "src": "",
+   "status": "open",
+   "with": "",
+   "when": "",
+   "cost": "check",
+   "holiday": true
+  },
+  {
    "t": "Bryant Park Movie Nights",
-   "c": "events",
+   "c": "film",
    "area": "Bryant Park, Manhattan",
    "addr": "42nd St & 6th Ave",
    "note": "Free films on the lawn every Monday for 10 weeks. One of the city's longest-running free programs, going back to 1992. The lawn opens at 5pm and people literally count down to it. A summer program, so check the next season's schedule.",
@@ -625,7 +730,7 @@
   },
   {
    "t": "Free outdoor movies at Oculus Plaza",
-   "c": "events",
+   "c": "film",
    "area": "World Trade Center, Manhattan",
    "addr": "185 Greenwich St",
    "note": "Free classic films under the stars in Lower Manhattan. Outdoor screenings are a warm weather thing, so check for next summer's dates.",
@@ -641,7 +746,7 @@
   },
   {
    "t": "Rooftop movie nights",
-   "c": "events",
+   "c": "film",
    "area": "Manhattan",
    "addr": "",
    "note": "Screenings on a Manhattan rooftop with snacks and drink specials all night. Tickets via the account's bio link.",
