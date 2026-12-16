@@ -47,7 +47,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.71245,
+    -73.99422
+   ]
   },
   {
    "t": "Blue Box Café by Daniel Boulud (Tiffany & Co.)",
@@ -63,7 +67,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.76275,
+    -73.97384
+   ]
   },
   {
    "t": "Afternoon tea at Mandarin Oriental",
@@ -79,7 +87,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.76901,
+    -73.98291
+   ]
   },
   {
    "t": "Motek: West Village happy hour",
@@ -96,7 +108,12 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.734,
+    -74.002
+   ],
+   "llx": true
   },
   {
    "t": "History: Georgian food with live music",
@@ -112,7 +129,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.76053,
+    -73.99133
+   ]
   },
   {
    "t": "Roey's: $5 happy hour drinks",
@@ -128,7 +149,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.73598,
+    -74.0009
+   ]
   },
   {
    "t": "The Corner Store: the TikTok restaurant",
@@ -144,7 +169,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.72664,
+    -73.99996
+   ]
   },
   {
    "t": "Salt Hank's: the legendary French Dip",
@@ -161,7 +190,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.73173,
+    -74.00341
+   ]
   },
   {
    "t": "Croton: American tavern by Bryant Park",
@@ -177,7 +210,12 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7535,
+    -73.9855
+   ],
+   "llx": true
   },
   {
    "t": "Commerce Inn: West Village breakfast",
@@ -193,7 +231,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.73148,
+    -74.0057
+   ]
   },
   {
    "t": "Pasta New York: the focaccia people queue for",
@@ -209,7 +251,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.6797,
+    -73.9763
+   ]
   },
   {
    "t": "Arcane Estate Coffee: top 100 coffee shops worldwide",
@@ -242,7 +288,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7236,
+    -74.0015
+   ]
   },
   {
    "t": "Little Hen: “prettiest tea time in NYC”",
@@ -258,7 +308,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.72857,
+    -73.99971
+   ]
   },
   {
    "t": "La Farine Café: Parisian corner",
@@ -274,7 +328,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7886,
+    -73.9748
+   ]
   },
   {
    "t": "Ariston Flowers & Cafe: coffee among flowers",
@@ -308,7 +366,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7295,
+    -73.9887
+   ]
   },
   {
    "t": "Vinyl listening café in a vintage car showroom",
@@ -358,7 +420,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7071,
+    -74.0112
+   ]
   },
   {
    "t": "Atelier Jolie: boutique, café and cooking classes",
@@ -375,7 +441,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7264,
+    -73.9919
+   ]
   },
   {
    "t": "Healthy NYC restaurants: the shortlist",
@@ -407,7 +477,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7053,
+    -74.0023
+   ]
   },
   {
    "t": "Jackson Hall: ten kinds of lobster roll",
@@ -439,7 +513,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7647,
+    -73.9755
+   ]
   },
   {
    "t": "Azure Day Party: Williamsburg rooftop party",
@@ -493,7 +571,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7369,
+    -73.9893
+   ]
   },
   {
    "t": "Hudson V: the lesser-known 11th Ave rooftop",
@@ -509,7 +591,12 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.759,
+    -73.9985
+   ],
+   "llx": true
   },
   {
    "t": "Concrete Shoals: a floating bar on the water",
@@ -561,7 +648,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7112,
+    -74.0066
+   ]
   },
   {
    "t": "The Skylark: 30th-floor rooftop",
@@ -577,7 +668,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7536,
+    -73.9889
+   ]
   },
   {
    "t": "3 free hidden NYC rooftops",
@@ -800,7 +895,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "check"
+   "cost": "check",
+   "ll": [
+    40.7723,
+    -73.9719
+   ]
   },
   {
    "t": "Balloon Museum: DAYDREAM / Air Becomes Art",
@@ -817,7 +916,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7066,
+    -74.003
+   ]
   },
   {
    "t": "Arte Museum NYC: immersive museum",
@@ -833,7 +936,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7476,
+    -74.0083
+   ]
   },
   {
    "t": "Sky-High Yoga at Edge",
@@ -866,7 +973,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7127,
+    -74.0134
+   ]
   },
   {
    "t": "Puppy Yoga: with dalmatians",
@@ -1003,7 +1114,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7556,
+    -73.9815
+   ]
   },
   {
    "t": "Kin Connect: strangers meet for coffee on Sundays",
@@ -1035,7 +1150,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.6694,
+    -73.9625
+   ]
   },
   {
    "t": "Centre 360: a free view closed for 112 years",
@@ -1052,7 +1171,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "free"
+   "cost": "free",
+   "ll": [
+    40.7126,
+    -74.0044
+   ]
   },
   {
    "t": "Free kayaking on the Hudson",
@@ -1087,7 +1210,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7753,
+    -73.9684
+   ]
   },
   {
    "t": "Raccoon spotting in Central Park",
@@ -1104,7 +1231,12 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "free"
+   "cost": "free",
+   "ll": [
+    40.779,
+    -73.9695
+   ],
+   "llx": true
   },
   {
    "t": "Central Park: Columbus Circle to the North Woods",
@@ -1126,7 +1258,12 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "free"
+   "cost": "free",
+   "ll": [
+    40.7829,
+    -73.9654
+   ],
+   "llx": true
   },
   {
    "t": "Cherry blossoms on the Bridal Path, Central Park",
@@ -1142,7 +1279,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "free"
+   "cost": "free",
+   "ll": [
+    40.787,
+    -73.9605
+   ]
   },
   {
    "t": "Sunrise on the Brooklyn Bridge",
@@ -1158,7 +1299,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "free"
+   "cost": "free",
+   "ll": [
+    40.7061,
+    -73.9969
+   ]
   },
   {
    "t": "Bryant Park in the evening",
@@ -1176,7 +1321,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "free"
+   "cost": "free",
+   "ll": [
+    40.7536,
+    -73.9832
+   ]
   },
   {
    "t": "Hunter's Point South Park: the best skyline sunset",
@@ -1193,7 +1342,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "free"
+   "cost": "free",
+   "ll": [
+    40.7421,
+    -73.9581
+   ]
   },
   {
    "t": "Domino Park at golden hour",
@@ -1209,7 +1362,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "free"
+   "cost": "free",
+   "ll": [
+    40.7149,
+    -73.968
+   ]
   },
   {
    "t": "SeaGlass Carousel in Battery Park",
@@ -1225,7 +1382,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7026,
+    -74.0165
+   ]
   },
   {
    "t": "The High Line and the Death Avenue story",
@@ -1241,7 +1402,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "free"
+   "cost": "free",
+   "ll": [
+    40.748,
+    -74.0048
+   ]
   },
   {
    "t": "NYC Ferry: a ride on the water for under $5",
@@ -1257,7 +1422,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7034,
+    -74.009
+   ]
   },
   {
    "t": "Squibb Park Bridge: a hidden pause button",
@@ -1273,7 +1442,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "free"
+   "cost": "free",
+   "ll": [
+    40.7003,
+    -73.9972
+   ]
   },
   {
    "t": "Ford Foundation: a 12-story garden inside an office",
@@ -1289,7 +1462,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "free"
+   "cost": "free",
+   "ll": [
+    40.7506,
+    -73.9697
+   ]
   },
   {
    "t": "Wave Hill: a garden over the Hudson",
@@ -1305,7 +1482,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.8962,
+    -73.91
+   ]
   },
   {
    "t": "Untermyer Gardens: free Persian gardens",
@@ -1321,7 +1502,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "free"
+   "cost": "free",
+   "ll": [
+    40.943,
+    -73.8985
+   ]
   },
   {
    "t": "New York Aquarium at Coney Island",
@@ -1337,7 +1522,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.5746,
+    -73.9753
+   ]
   },
   {
    "t": "Vessel: 154 flights of stairs",
@@ -1353,7 +1542,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7538,
+    -74.002
+   ]
   },
   {
    "t": "FlyNYON: helicopter over New York",
@@ -1420,7 +1613,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "free"
+   "cost": "free",
+   "ll": [
+    40.7284,
+    -74.0455
+   ]
   },
   {
    "t": "The bookstore where you read other people's lives",
@@ -1436,7 +1633,12 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "free"
+   "cost": "free",
+   "ll": [
+    40.7115,
+    -74.012
+   ],
+   "llx": true
   },
   {
    "t": "Manhattanhenge",
@@ -1471,7 +1673,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    41.4864,
+    -73.9378
+   ]
   },
   {
    "t": "Croton Gorge Park: a half-day trip",
@@ -1487,7 +1693,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    41.2262,
+    -73.8586
+   ]
   },
   {
    "t": "Kykuit: the Rockefeller estate",
@@ -1503,7 +1713,12 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    41.0978,
+    -73.829
+   ],
+   "llx": true
   },
   {
    "t": "An architecture centre an hour from the city",
@@ -1535,7 +1750,12 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.9634,
+    -72.1848
+   ],
+   "llx": true
   },
   {
    "t": "Montauk Lighthouse",
@@ -1551,7 +1771,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    41.0709,
+    -71.8573
+   ]
   },
   {
    "t": "Watkins Glen State Park: 19 waterfalls",
@@ -1570,7 +1794,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    42.3745,
+    -76.8745
+   ]
   },
   {
    "t": "Ausable Chasm and Howe Caverns",
@@ -1588,7 +1816,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    44.5236,
+    -73.4668
+   ]
   },
   {
    "t": "Whiteface Mountain",
@@ -1604,7 +1836,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    44.3659,
+    -73.9026
+   ]
   },
   {
    "t": "Upstate: waterfalls, caverns and glacial lakes",
@@ -1636,7 +1872,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7336,
+    -73.993
+   ]
   },
   {
    "t": "Crazy Pizza: dinner that turns into a dance party",
@@ -1668,7 +1908,12 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7455,
+    -74.001
+   ],
+   "llx": true
   },
   {
    "t": "Cecconi's: Italian with both bridges in view",
@@ -1684,7 +1929,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7033,
+    -73.9897
+   ]
   },
   {
    "t": "Selene: Greek under a retractable glass roof",
@@ -1701,7 +1950,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7232,
+    -74.005
+   ]
   },
   {
    "t": "Momoya SoHo: weekend omakase brunch",
@@ -1717,7 +1970,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.723,
+    -73.9948
+   ]
   },
   {
    "t": "Delmonico's: three courses for $60",
@@ -1733,7 +1990,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.705,
+    -74.011
+   ]
   },
   {
    "t": "TAO Downtown: endless brunch",
@@ -1749,7 +2010,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7425,
+    -74.0045
+   ]
   },
   {
    "t": "Banh by Lauren: the pastry worth the trip",
@@ -1797,7 +2062,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7033,
+    -73.9897
+   ]
   },
   {
    "t": "NYC food hit list",
@@ -1861,7 +2130,12 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.745,
+    -73.9885
+   ],
+   "llx": true
   },
   {
    "t": "Tomi Jazz: a basement jazz date",
@@ -1877,7 +2151,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7566,
+    -73.9685
+   ]
   },
   {
    "t": "Oscar Wilde: 26 clocks stopped at 1:50",
@@ -1896,7 +2174,11 @@
    "with": "",
    "when": "",
    "holiday": true,
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7437,
+    -73.9892
+   ]
   },
   {
    "t": "Conwell Coffee & Cocktail Hall",
@@ -1912,7 +2194,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.705,
+    -74.01
+   ]
   },
   {
    "t": "Terrace at Edition: dinner above Times Square",
@@ -1928,7 +2214,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7585,
+    -73.9843
+   ]
   },
   {
    "t": "Old Mates",
@@ -1980,7 +2270,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7493,
+    -73.9814
+   ]
   },
   {
    "t": "The Met Cloisters: pay what you wish",
@@ -1996,7 +2290,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.8649,
+    -73.9317
+   ]
   },
   {
    "t": "The Met, open late on Friday and Saturday",
@@ -2014,7 +2312,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7794,
+    -73.9632
+   ]
   },
   {
    "t": "Bust of Sylvette: a Picasso hiding in plain sight",
@@ -2030,7 +2332,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "free"
+   "cost": "free",
+   "ll": [
+    40.7287,
+    -73.9998
+   ]
   },
   {
    "t": "Paley Park: the pocket park with a waterfall",
@@ -2046,7 +2352,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "free"
+   "cost": "free",
+   "ll": [
+    40.7611,
+    -73.9745
+   ]
   },
   {
    "t": "Snug Harbor: the free ferry plus a bus",
@@ -2062,7 +2372,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "free"
+   "cost": "free",
+   "ll": [
+    40.644,
+    -74.102
+   ]
   },
   {
    "t": "Pumphouse Park: the hydrangea spot",
@@ -2095,7 +2409,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "free"
+   "cost": "free",
+   "ll": [
+    40.7197,
+    -73.965
+   ]
   },
   {
    "t": "Forest Hills Gardens: the neighbourhood you would not believe",
@@ -2111,7 +2429,12 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "free"
+   "cost": "free",
+   "ll": [
+    40.714,
+    -73.8452
+   ],
+   "llx": true
   },
   {
    "t": "Lantern House: the building people stop for",
@@ -2127,7 +2450,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "free"
+   "cost": "free",
+   "ll": [
+    40.7455,
+    -74.007
+   ]
   },
   {
    "t": "Hidden spots that regulars swear by",
@@ -2193,7 +2520,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7727,
+    -73.9835
+   ]
   },
   {
    "t": "New York Renaissance Faire",
@@ -2242,7 +2573,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7571,
+    -73.8458
+   ]
   },
   {
    "t": "Ukrainian Independence March",
@@ -2292,7 +2627,12 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    44.2795,
+    -73.9799
+   ],
+   "llx": true
   },
   {
    "t": "Indian Head Trail: the fjords of the Adirondacks",
@@ -2308,7 +2648,12 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "free"
+   "cost": "free",
+   "ll": [
+    44.1344,
+    -73.7595
+   ],
+   "llx": true
   },
   {
    "t": "Halloween stoops: the decorated-house walk",
@@ -2346,7 +2691,11 @@
    "with": "",
    "when": "",
    "holiday": true,
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.76,
+    -73.9799
+   ]
   },
   {
    "t": "Bryant Park Winter Village: free-entry skating and holiday shops",
@@ -2363,7 +2712,11 @@
    "with": "",
    "when": "",
    "holiday": true,
-   "cost": "free"
+   "cost": "free",
+   "ll": [
+    40.7536,
+    -73.9832
+   ]
   },
   {
    "t": "Dyker Heights: the over-the-top Christmas houses",
@@ -2380,7 +2733,11 @@
    "with": "",
    "when": "",
    "holiday": true,
-   "cost": "free"
+   "cost": "free",
+   "ll": [
+    40.6193,
+    -74.0112
+   ]
   },
   {
    "t": "Upper East Side Christmas stoop walk",
@@ -2398,7 +2755,12 @@
    "with": "",
    "when": "",
    "holiday": true,
-   "cost": "free"
+   "cost": "free",
+   "ll": [
+    40.7745,
+    -73.9625
+   ],
+   "llx": true
   },
   {
    "t": "The Christmas tree at the Stock Exchange",
@@ -2415,7 +2777,11 @@
    "with": "",
    "when": "",
    "holiday": true,
-   "cost": "free"
+   "cost": "free",
+   "ll": [
+    40.7069,
+    -74.0113
+   ]
   },
   {
    "t": "Lotte New York Palace: the courtyard Christmas tree",
@@ -2432,7 +2798,11 @@
    "with": "",
    "when": "",
    "holiday": true,
-   "cost": "free"
+   "cost": "free",
+   "ll": [
+    40.7585,
+    -73.9745
+   ]
   },
   {
    "t": "Fifth Avenue holiday windows: Bergdorf Goodman",
@@ -2449,7 +2819,11 @@
    "with": "",
    "when": "",
    "holiday": true,
-   "cost": "free"
+   "cost": "free",
+   "ll": [
+    40.7639,
+    -73.9737
+   ]
   },
   {
    "t": "L'Avenue at Saks: dinner facing the Rockefeller tree",
@@ -2466,7 +2840,11 @@
    "with": "",
    "when": "",
    "holiday": true,
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7581,
+    -73.9763
+   ]
   },
   {
    "t": "Lillie's Victorian Establishment: thousands of twinkle lights",
@@ -2483,7 +2861,11 @@
    "with": "",
    "when": "",
    "holiday": true,
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7371,
+    -73.9907
+   ]
   },
   {
    "t": "Rolf's: the famous Christmas restaurant",
@@ -2500,7 +2882,11 @@
    "with": "",
    "when": "",
    "holiday": true,
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7365,
+    -73.9855
+   ]
   },
   {
    "t": "Frosty's: four floors of Christmas pop-up bar",
@@ -2517,7 +2903,11 @@
    "with": "",
    "when": "",
    "holiday": true,
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7596,
+    -73.9852
+   ]
   },
   {
    "t": "4 Charles Prime Rib",
@@ -2533,7 +2923,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7336,
+    -74.0038
+   ]
   },
   {
    "t": "Boucherie: a little Paris on the Upper West Side",
@@ -2551,7 +2945,11 @@
    "with": "",
    "when": "",
    "holiday": true,
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7857,
+    -73.9694
+   ]
   },
   {
    "t": "Ralph's Coffee: a mansion on Madison Avenue",
@@ -2567,7 +2965,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7739,
+    -73.964
+   ]
   },
   {
    "t": "Lady M Bakery",
@@ -2599,7 +3001,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7265,
+    -73.9925
+   ]
   },
   {
    "t": "Shaver Hall: food hall",
@@ -2631,7 +3037,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7424,
+    -74.0061
+   ]
   },
   {
    "t": "Puglia: a lively Italian group dinner",
@@ -2647,7 +3057,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7189,
+    -73.9967
+   ]
   },
   {
    "t": "Pasta de Pasta: the cheese wheel pasta window",
@@ -2663,7 +3077,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7288,
+    -73.984
+   ]
   },
   {
    "t": "Nespresso speakeasy behind a giant portrait",
@@ -2679,7 +3097,12 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.741,
+    -73.9897
+   ],
+   "llx": true
   },
   {
    "t": "Rye by Martin Auer: the much talked about bread",
@@ -2712,7 +3135,11 @@
    "with": "",
    "when": "",
    "holiday": true,
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7365,
+    -73.9861
+   ]
   },
   {
    "t": "Overstory: cocktails on the 64th floor",
@@ -2728,7 +3155,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7068,
+    -74.0072
+   ]
   },
   {
    "t": "Neue Galerie: Klimt's Woman in Gold",
@@ -2744,7 +3175,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7813,
+    -73.96
+   ]
   },
   {
    "t": "Salon 94: two free shows in a mansion",
@@ -2760,7 +3195,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "free"
+   "cost": "free",
+   "ll": [
+    40.7837,
+    -73.9579
+   ]
   },
   {
    "t": "110 East 42nd: a hidden 1923 banking hall",
@@ -2776,7 +3215,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "free"
+   "cost": "free",
+   "ll": [
+    40.7514,
+    -73.9762
+   ]
   },
   {
    "t": "Met Opera: free and $25 tickets",
@@ -2792,7 +3235,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "free"
+   "cost": "free",
+   "ll": [
+    40.7729,
+    -73.9843
+   ]
   },
   {
    "t": "George Washington Birthday Ball at the Metropolitan Club",
@@ -2808,7 +3255,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7646,
+    -73.9726
+   ]
   },
   {
    "t": "Colebrookdale Railroad: a vintage train ride",
@@ -2824,7 +3275,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.3335,
+    -75.637
+   ]
   },
   {
    "t": "Horseback riding weekend in North Salem",
@@ -2840,7 +3295,12 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    41.332,
+    -73.575
+   ],
+   "llx": true
   },
   {
    "t": "The Salon: art evenings in private homes",

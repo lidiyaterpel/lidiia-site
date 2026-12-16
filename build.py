@@ -234,6 +234,7 @@ body:has(.bar.show) .swbtn{bottom:110px}
       <li><b>Keep scrolling</b> and collect as many as you like.</li>
       <li><b>When you're done,</b> send me your list from the bar at the bottom.</li>
     </ol>
+    <a class="btn" href="/nyc/map/" style="display:inline-block;text-decoration:none;margin-top:14px">&#128506;&#65039; See it all on the 3D map</a>
     </div>
     <div class="collage" id="collage">
       <button type="button" class="pola p0" data-go="holiday"><span class="ph"><img src="https://images.unsplash.com/photo-1639373905033-f95899c870d3?w=400&h=400&fit=crop&q=75" alt="" width="400" height="400"></span><span>holiday magic</span></button>
@@ -490,6 +491,7 @@ el('q').addEventListener('input', e => { query = e.target.value; render(); });
 el('onlyPicked').onclick = () => { onlyPicked = !onlyPicked; render(); };
 el('clearBtn').onclick = () => { picked.clear(); onlyPicked = false; render(); };
 el('bookBtn').onclick = () => { buildMsg(); el('mask').classList.add('show'); el('who').focus(); };
+if (location.hash === '#send' && picked.size) el('bookBtn').click();
 el('closeX').onclick = () => el('mask').classList.remove('show');
 el('mask').onclick = e => { if (e.target === el('mask')) el('mask').classList.remove('show'); };
 
@@ -637,6 +639,19 @@ site = os.path.join(OUT, '_site')
 shutil.rmtree(site, ignore_errors=True)
 os.makedirs(os.path.join(site, 'nyc'))
 open(os.path.join(site, 'nyc', 'index.html'), 'w').write(page)
+# ---- 3D map page (/nyc/map/), same data, MapLibre vendored so the site needs no CDN ----
+HERE = os.path.dirname(os.path.abspath(__file__))
+MAPTPL = open(os.path.join(HERE, 'map.html')).read()
+def map_page(js, css):
+    out = MAPTPL.replace('__DATA__', data_json).replace('__CATS__', cats_json).replace('__MLJS__', js).replace('__MLCSS__', css)
+    assert '\u2014' not in out and '\u2013' not in out, "long dash in map page"
+    return out
+os.makedirs(os.path.join(site, 'nyc', 'map'))
+open(os.path.join(site, 'nyc', 'map', 'index.html'), 'w').write(map_page('maplibre-gl.js', 'maplibre-gl.css'))
+for f in ('maplibre-gl.js', 'maplibre-gl.css', 'LICENSE.txt'):
+    shutil.copy(os.path.join(HERE, 'vendor', 'maplibre', f), os.path.join(site, 'nyc', 'map', f))
+CDN = 'https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/'
+open(os.path.join(OUT, 'map-preview.html'), 'w').write(map_page(CDN + 'maplibre-gl.js', CDN + 'maplibre-gl.css'))
 open(os.path.join(site, 'index.html'), 'w').write(LANDING)
 open(os.path.join(site, '_redirects'), 'w').write('/nyc   /nyc/   301\n')
 zip_path = os.path.join(OUT, 'lidiia-site.zip')
