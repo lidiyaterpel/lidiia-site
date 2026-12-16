@@ -3,8 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>NYC with Lidiya: the 3D map</title>
-<meta name="description" content="Every place from the list, on a 3D map of New York.">
+<title>NYC with Lidiya</title>
+<meta name="description" content="Things to do in and around New York, on a 3D map. Pick what you want and tell me you want to go.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lidiia.com/nyc/">
+<meta property="og:title" content="NYC with Lidiya">
+<meta property="og:description" content="Things to do in and around New York. Pick yours and let's go.">
+<meta property="og:image" content="https://lidiia.com/nyc/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="__MLCSS__">
 <style>
 :root{--bg:#faf7f2;--ink:#1c1a17;--muted:#7b746a;--line:#e8e1d6;--accent:#c2410c;--accent-soft:#fdeee7;--ok:#15803d;--ok-soft:#eaf6ee;--heart:#e0245e;--panel:392px;--pw:392px}
@@ -165,7 +173,7 @@ body.nopanel .bar{left:12px}
 <div class="panel" id="panel">
   <button class="grab" id="grab" aria-label="Expand the list"></button>
   <div class="phead">
-    <div class="brand"><img class="me" src="/nyc/me.jpg" alt="Lidiya" width="38" height="38"><h1>NYC with Lidiya</h1><a href="/nyc/">List view</a><button class="pcol" id="pcol" type="button" aria-label="Hide the list" title="Hide the list">&#8249;</button></div>
+    <div class="brand"><img class="me" src="/nyc/me.jpg" alt="Lidiya" width="38" height="38"><h1>NYC with Lidiya</h1><a href="/nyc/list/">List view</a><button class="pcol" id="pcol" type="button" aria-label="Hide the list" title="Hide the list">&#8249;</button></div>
     <div class="tabs"><button class="tab on" id="tabMap">On the map</button><button class="tab" id="tabCity">Citywide</button></div>
   </div>
   <div class="plist" id="plist"></div>
@@ -180,7 +188,7 @@ body.nopanel .bar{left:12px}
   <button class="cb" id="bhome" title="Back to the overview">&#8962;</button>
 </div>
 
-<div class="bar" id="bar"><div><span id="barN"></span><small>on your list</small></div><a href="/nyc/#send">Send to Lidiya</a></div>
+<div class="bar" id="bar"><div><span id="barN"></span><small>on your list</small></div><a href="/nyc/list/#send">Send to Lidiya</a></div>
 <div class="toast" id="toast"></div>
 
 <script src="__MLJS__"></script>

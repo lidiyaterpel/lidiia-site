@@ -35,7 +35,7 @@ TPL = r"""<!doctype html>
 <title>NYC with Lidiya: the list</title>
 <meta name="description" content="Things to do in and around New York. Pick what you want and tell me you want to go.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://lidiia.com/nyc/">
+<meta property="og:url" content="https://lidiia.com/nyc/list/">
 <meta property="og:title" content="NYC with Lidiya: the list">
 <meta property="og:description" content="Things to do in and around New York. Pick yours and let's go.">
 <meta property="og:image" content="https://lidiia.com/nyc/og.jpg">
@@ -237,7 +237,7 @@ body:has(.bar.show) .swbtn{bottom:110px}
       <li><b>Keep scrolling</b> and collect as many as you like.</li>
       <li><b>When you're done,</b> send me your list from the bar at the bottom.</li>
     </ol>
-    <a class="btn" href="/nyc/map/" style="display:inline-block;text-decoration:none;margin-top:14px">&#128506;&#65039; See it all on the 3D map</a>
+    <a class="btn" href="/nyc/" style="display:inline-block;text-decoration:none;margin-top:14px">&#128506;&#65039; See it all on the 3D map</a>
     <button type="button" class="btn ghost" data-own style="margin-top:14px;margin-left:6px">&#10024; Want a page like this?</button>
     </div>
     <div class="collage" id="collage">
@@ -716,7 +716,8 @@ open(html_path, 'w').write(page)
 site = os.path.join(OUT, '_site')
 shutil.rmtree(site, ignore_errors=True)
 os.makedirs(os.path.join(site, 'nyc'))
-open(os.path.join(site, 'nyc', 'index.html'), 'w').write(page)
+os.makedirs(os.path.join(site, 'nyc', 'list'))
+open(os.path.join(site, 'nyc', 'list', 'index.html'), 'w').write(page)
 # ---- 3D map page (/nyc/map/), same data, MapLibre vendored so the site needs no CDN ----
 HERE = os.path.dirname(os.path.abspath(__file__))
 MAPTPL = open(os.path.join(HERE, 'map.html')).read()
@@ -725,15 +726,14 @@ def map_page(js, css):
     out = out.replace('</body>', OWN.replace('__WA__', WA).replace('__MAIL__', MAIL) + '</body>', 1)
     assert '\u2014' not in out and '\u2013' not in out, "long dash in map page"
     return out
-os.makedirs(os.path.join(site, 'nyc', 'map'))
 shutil.copy(os.path.join(HERE, 'assets', 'me.jpg'), os.path.join(site, 'nyc', 'me.jpg'))
-open(os.path.join(site, 'nyc', 'map', 'index.html'), 'w').write(map_page('maplibre-gl.js', 'maplibre-gl.css'))
+open(os.path.join(site, 'nyc', 'index.html'), 'w').write(map_page('maplibre-gl.js', 'maplibre-gl.css'))
 for f in ('maplibre-gl.js', 'maplibre-gl.css', 'LICENSE.txt'):
-    shutil.copy(os.path.join(HERE, 'vendor', 'maplibre', f), os.path.join(site, 'nyc', 'map', f))
+    shutil.copy(os.path.join(HERE, 'vendor', 'maplibre', f), os.path.join(site, 'nyc', f))
 CDN = 'https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/'
 open(os.path.join(OUT, 'map-preview.html'), 'w').write(map_page(CDN + 'maplibre-gl.js', CDN + 'maplibre-gl.css'))
 open(os.path.join(site, 'index.html'), 'w').write(LANDING)
-open(os.path.join(site, '_redirects'), 'w').write('/nyc   /nyc/   301\n')
+open(os.path.join(site, '_redirects'), 'w').write('/nyc   /nyc/   301\n/nyc/map   /nyc/   301\n/nyc/map/   /nyc/   301\n')
 zip_path = os.path.join(OUT, 'lidiia-site.zip')
 with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as z:
     for root, _, files in os.walk(site):
