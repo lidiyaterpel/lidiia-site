@@ -55,6 +55,8 @@ a{color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 
 header.hero{padding:48px 0 30px}
+.whoami{display:flex;align-items:center;gap:11px;margin-bottom:14px;font:650 15px/1 inherit;font-family:inherit;color:var(--ink)}
+.whoami img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 0 0 2px var(--accent),0 4px 12px rgba(28,26,23,.18)}
 .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:650}
 h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:12px 0 10px;letter-spacing:-.02em;font-weight:700}
 .lede{max-width:62ch;color:var(--muted);font-size:16.5px;margin:0}
@@ -226,6 +228,7 @@ body:has(.bar.show) .swbtn{bottom:110px}
 <div class="wrap">
   <header class="hero">
     <div class="herotext">
+    <div class="whoami"><img src="/nyc/me.jpg" alt="Lidiya" width="48" height="48"><span>Lidiya's list</span></div>
     <div class="eyebrow">New York &amp; nearby</div>
     <h1>Where we're going</h1>
     <p class="lede">Hey dear friend! I'm Lidiya, and I've got <b>__N__ things to do</b> saved up here. I'd be happy if you joined me for a lot of fun and some new inspiration. Here's how it works:</p>
@@ -723,6 +726,7 @@ def map_page(js, css):
     assert '\u2014' not in out and '\u2013' not in out, "long dash in map page"
     return out
 os.makedirs(os.path.join(site, 'nyc', 'map'))
+shutil.copy(os.path.join(HERE, 'assets', 'me.jpg'), os.path.join(site, 'nyc', 'me.jpg'))
 open(os.path.join(site, 'nyc', 'map', 'index.html'), 'w').write(map_page('maplibre-gl.js', 'maplibre-gl.css'))
 for f in ('maplibre-gl.js', 'maplibre-gl.css', 'LICENSE.txt'):
     shutil.copy(os.path.join(HERE, 'vendor', 'maplibre', f), os.path.join(site, 'nyc', 'map', f))
