@@ -70,6 +70,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .search{position:relative;max-width:420px}
 .search input{width:100%;padding:11px 14px 11px 40px;border:0;border-radius:999px;background:#fff;font:inherit;font-size:15px;outline:none;box-shadow:0 4px 18px rgba(28,26,23,.2)}
 .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted)}
+.jump{display:none!important}
 .chips,.jump{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
 .chips::-webkit-scrollbar,.jump::-webkit-scrollbar{display:none}
 .chip{flex:none;border:0;background:#fff;border-radius:999px;padding:8px 13px;font-size:13.5px;font-weight:650;color:var(--ink);box-shadow:0 2px 10px rgba(28,26,23,.18);white-space:nowrap}
@@ -155,7 +156,7 @@ body.nopanel .bar{left:12px}
 <div class="top">
   <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="text" placeholder="Search places, areas, ideas" autocomplete="off"></div>
   <div class="chips" id="chips"></div>
-  <div class="jump" id="jump"></div>
+  <div class="jump" id="jump" hidden style="display:none"></div>
 </div>
 
 <button class="reopen" id="reopen" type="button" aria-label="Show the list" title="Show the list"><img src="/nyc/me.jpg" alt=""></button>
