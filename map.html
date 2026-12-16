@@ -71,6 +71,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .search input{width:100%;padding:11px 14px 11px 40px;border:0;border-radius:999px;background:#fff;font:inherit;font-size:15px;outline:none;box-shadow:0 4px 18px rgba(28,26,23,.2)}
 .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted)}
 .jump{display:none!important}
+.chip .ci{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-style:normal;font-size:12px;margin:-2px 7px -2px -4px;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.chip .ci{filter:none}
 .chips,.jump{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
 .chips::-webkit-scrollbar,.jump::-webkit-scrollbar{display:none}
 .chip{flex:none;border:0;background:#fff;border-radius:999px;padding:8px 13px;font-size:13.5px;font-weight:650;color:var(--ink);box-shadow:0 2px 10px rgba(28,26,23,.18);white-space:nowrap}
@@ -311,8 +313,8 @@ map.on('click', () => { if (st.sel != null) closeItem(); });
 function chipsHtml() {
   const n = picked.size;
   let h = '<button class="chip' + (st.cat === 'all' && !st.holiday && !st.free && !st.mine ? ' on' : '') + '" data-k="all">All</button>';
-  h += '<button class="chip holiday' + (st.holiday ? ' on' : '') + '" data-k="holiday">🎄 Holiday</button>';
-  Object.keys(CATS).forEach(k => { h += '<button class="chip' + (st.cat === k ? ' on' : '') + '" data-k="c:' + k + '">' + (EMO[k] || '') + ' ' + esc(CATS[k].label) + '</button>'; });
+  h += '<button class="chip holiday' + (st.holiday ? ' on' : '') + '" data-k="holiday"><i class="ci" style="background:#15803d">🎄</i>Holiday</button>';
+  Object.keys(CATS).forEach(k => { h += '<button class="chip' + (st.cat === k ? ' on' : '') + '" data-k="c:' + k + '"><i class="ci" style="background:' + ((CATS[k] || {}).color || '#888') + '">' + (EMO[k] || '') + '</i>' + esc(CATS[k].label) + '</button>'; });
   h += '<button class="chip free' + (st.free ? ' on' : '') + '" data-k="free">Free</button>';
   h += '<button class="chip picks' + (st.mine ? ' on' : '') + '" data-k="mine">&#9829; My picks' + (n ? ' (' + n + ')' : '') + '</button>';
   $('chips').innerHTML = h;
