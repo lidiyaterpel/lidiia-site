@@ -643,7 +643,7 @@ open(os.path.join(site, 'nyc', 'index.html'), 'w').write(page)
 HERE = os.path.dirname(os.path.abspath(__file__))
 MAPTPL = open(os.path.join(HERE, 'map.html')).read()
 def map_page(js, css):
-    out = MAPTPL.replace('__DATA__', data_json).replace('__CATS__', cats_json).replace('__MLJS__', js).replace('__MLCSS__', css)
+    out = MAPTPL.replace('__DATA__', data_json).replace('__CATS__', cats_json).replace('__NOEMBED__', json.dumps(db.get('noembed', []))).replace('__MLJS__', js).replace('__MLCSS__', css)
     assert '\u2014' not in out and '\u2013' not in out, "long dash in map page"
     return out
 os.makedirs(os.path.join(site, 'nyc', 'map'))

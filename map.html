@@ -58,7 +58,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .media{border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9}
 .media iframe{width:100%;height:100%;border:0}
 .igwrap{border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.igwrap iframe{display:block;width:100%;height:520px;border:0}
+.igwrap iframe{display:block;width:100%;height:600px;border:0}
 /* top bar over the map */
 .top{position:fixed;z-index:20;top:12px;right:12px;left:calc(var(--panel) + 12px);display:flex;flex-direction:column;gap:8px;pointer-events:none}
 .top>*{pointer-events:auto}
@@ -164,6 +164,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <script>
 const DATA = __DATA__;
 const CATS = __CATS__;
+const NOEMBED = __NOEMBED__;
 const EMO = {food:'🍽️',bars:'🍸',events:'✨',film:'🎬',art:'🎨',outdoors:'🌳',trips:'🧭'};
 const KEY = 'nyc-hearts';
 const $ = id => document.getElementById(id);
@@ -330,12 +331,12 @@ function openItem(id, fly) {
   (a.posts || []).slice(0, 2).forEach((p, i) => { h += '<a class="btn" target="_blank" rel="noopener" href="https://www.instagram.com/p/' + esc(p) + '/">Instagram post' + ((a.posts.length > 1) ? ' ' + (i + 1) : '') + '</a>'; });
   h += '</div>';
   if (a.src) h += '<div class="where">' + esc(a.src) + '</div>';
-  if (!a.yt && (a.posts || []).length) h += '<div id="igslot"><button class="btn" id="igbtn">Show the post preview</button></div>';
+  const ig = a.yt ? null : (a.posts || []).find(p => !NOEMBED.includes(p));
+  if (ig) h += '<div class="igwrap"><iframe loading="lazy" src="https://www.instagram.com/p/' + esc(ig) + '/embed/" allowtransparency="true" title="Instagram preview"></iframe></div>';
   h += '</div>';
   $('det').innerHTML = h; $('panel').classList.add('detail');
   $('dback').onclick = closeItem;
   $('dheart').onclick = () => toggle(id);
-  const ib = $('igbtn'); if (ib) ib.onclick = () => { $('igslot').innerHTML = '<div class="igwrap"><iframe loading="lazy" src="https://www.instagram.com/p/' + esc(a.posts[0]) + '/embed/" allowtransparency="true"></iframe></div>'; };
   $('det').scrollTop = 0;
   sheet('half');
   if (fly && a.ll) {
