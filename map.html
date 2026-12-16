@@ -262,7 +262,9 @@ map.on('load', () => {
       const osm = ['all', ['has', 'colour'], ['!=', ['get', 'colour'], 'black'], ['!=', ['get', 'colour'], '#000000']];
       map.setFilter('building-3d', ['<=', hv, 70]);
       map.setPaintProperty('building-3d', 'fill-extrusion-color', ['case', osm, ['interpolate', ['linear'], 0.5, 0, guess, 1, ['to-color', ['get', 'colour']]], guess]);
-      map.addLayer({ id: 'building-glass', type: 'fill-extrusion', source: lay.source, 'source-layer': lay['source-layer'], minzoom: 13, filter: ['>', hv, 70],
+      map.addLayer({ id: 'building-tower', type: 'fill-extrusion', source: lay.source, 'source-layer': lay['source-layer'], minzoom: 13, maxzoom: 16.3, filter: ['>', hv, 70],
+        paint: { 'fill-extrusion-color': '#a9b8c4', 'fill-extrusion-height': hv, 'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0], 'fill-extrusion-opacity': 1, 'fill-extrusion-vertical-gradient': true } });
+      map.addLayer({ id: 'building-glass', type: 'fill-extrusion', source: lay.source, 'source-layer': lay['source-layer'], minzoom: 16.3, filter: ['>', hv, 70],
         paint: { 'fill-extrusion-pattern': ['case', ['==', ['%', ['coalesce', ['id'], 0], 2], 0], 'win-blue', 'win-warm'],
           'fill-extrusion-height': hv, 'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0], 'fill-extrusion-opacity': 1, 'fill-extrusion-vertical-gradient': true } });
       map.setPaintProperty('building-3d', 'fill-extrusion-opacity', 0.96);
