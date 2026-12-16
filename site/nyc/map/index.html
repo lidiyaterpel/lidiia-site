@@ -11,7 +11,7 @@
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;cursor:pointer}
-#map{position:fixed;inset:0}
+#map{position:fixed;inset:0;z-index:0}
 /* panel */
 .panel{position:fixed;z-index:30;background:#fff;display:flex;flex-direction:column;box-shadow:0 0 40px rgba(28,26,23,.18)}
 .phead{padding:14px 16px 8px;border-bottom:1px solid var(--line)}
@@ -179,6 +179,9 @@ const emo = a => a.holiday ? '🎄' : (EMO[a.c] || '📍');
 const col = a => a.holiday ? '#15803d' : ((CATS[a.c] || {}).color || '#888');
 
 /* ---- hearts, shared with the list page ---- */
+const slugOf = a => short(a.t).toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const SL = new Map();
+DATA.forEach(a => { const s = slugOf(a) || ('item-' + a.id); let n = s, k = 2; while (SL.has(n)) n = s + '-' + (k++); SL.set(n, a.id); a.slug = n; });
 const picked = new Set();
 try { const names = JSON.parse(localStorage.getItem(KEY) || '[]'); DATA.forEach(a => { if (names.includes(a.t)) picked.add(a.id); }); } catch (e) {}
 function savePicks() { try { localStorage.setItem(KEY, JSON.stringify(DATA.filter(a => picked.has(a.id)).map(a => a.t))); } catch (e) {} }
@@ -321,6 +324,7 @@ function openItem(id, fly) {
   const a = DATA.find(x => x.id === id); if (!a) return;
   if (st.sel != null && els.get(st.sel)) els.get(st.sel).classList.remove('sel');
   st.sel = id;
+  try { history.replaceState(null, '', '#' + a.slug); } catch (e) {}
   const pe = els.get(id); if (pe) pe.classList.add('sel');
   const gm = a.ll ? 'https://www.google.com/maps/search/?api=1&query=' + a.ll[0] + ',' + a.ll[1] : 'https://www.google.com/maps/search/' + encodeURIComponent(short(a.t) + ' New York');
   const gmq = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(short(a.t) + (a.addr ? ', ' + a.addr : '') + ', ' + (a.area || 'New York'));
@@ -332,6 +336,7 @@ function openItem(id, fly) {
   if (a.note) h += '<p>' + esc(a.note) + '</p>';
   if (a.yt) h += '<div class="media"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/' + esc(a.yt) + '?rel=0" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Trailer"></iframe></div>';
   h += '<div class="acts"><button class="btn heart' + (picked.has(a.id) ? ' on' : '') + '" id="dheart">&#9829; ' + (picked.has(a.id) ? 'On my list' : 'Add to my list') + '</button>';
+  h += '<button class="btn" id="dlink">Copy link</button>';
   h += '<a class="btn" target="_blank" rel="noopener" href="' + (a.ll ? gm : gmq) + '">Open in Google Maps</a>';
   (a.posts || []).slice(0, 2).forEach((p, i) => { h += '<a class="btn" target="_blank" rel="noopener" href="https://www.instagram.com/p/' + esc(p) + '/">Instagram post' + ((a.posts.length > 1) ? ' ' + (i + 1) : '') + '</a>'; });
   h += '</div>';
@@ -342,6 +347,7 @@ function openItem(id, fly) {
   $('det').innerHTML = h; $('panel').classList.add('detail');
   $('dback').onclick = closeItem;
   $('dheart').onclick = () => toggle(id);
+  $('dlink').onclick = () => { const u = location.origin + location.pathname + '#' + a.slug; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast('Link copied'), () => toast(u)); };
   $('det').scrollTop = 0;
   sheet('half');
   if (fly && a.ll) {
@@ -353,12 +359,14 @@ function openItem(id, fly) {
 function closeItem() {
   if (st.sel != null && els.get(st.sel)) els.get(st.sel).classList.remove('sel');
   st.sel = null; $('panel').classList.remove('detail'); renderList();
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
 }
 function toggle(id) {
   if (picked.has(id)) picked.delete(id); else picked.add(id);
   savePicks(); refresh(true);
   if (st.sel === id) { const b = $('dheart'); if (b) { b.classList.toggle('on', picked.has(id)); b.innerHTML = '&#9829; ' + (picked.has(id) ? 'On my list' : 'Add to my list'); } }
   toast(picked.has(id) ? 'Added to your list' : 'Removed from your list');
+  if (picked.has(id) && window.nycFx) { const ae = document.activeElement; nycFx(ae && ae.tagName === 'BUTTON' ? ae : null); }
 }
 
 /* ---- refresh ---- */
@@ -389,6 +397,9 @@ window.addEventListener('pointerup', e => { if (sy == null) return; const d = e.
 map.on('dragstart', () => { if (window.innerWidth <= 820 && (panel.classList.contains('half') || panel.classList.contains('full'))) sheet('peek'); });
 
 refresh();
+function fromHash() { const h = decodeURIComponent(location.hash.slice(1)); if (SL.has(h)) { openItem(SL.get(h), true); return true; } return false; }
+window.addEventListener('hashchange', () => { if (!fromHash() && !location.hash && st.sel != null) closeItem(); });
+if (location.hash) map.once('load', fromHash);
 </script>
 
 <style>
@@ -418,6 +429,41 @@ dialog.own a.pri{background:#c2410c;border-color:#c2410c;color:#fff}
   document.addEventListener('click', function (e) { if (e.target.closest('[data-own]')) { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); } });
   document.getElementById('ownX').onclick = function () { d.close(); };
   d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+})();
+</script>
+
+<script>
+(function () {
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var st = document.createElement('style');
+  st.textContent = '.fxdino{position:fixed;top:-70px;z-index:2147483000;pointer-events:none;will-change:transform;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}@keyframes fxfall{to{transform:translateY(calc(100vh + 140px)) rotate(var(--r))}}.fxc{position:fixed;left:0;top:0;z-index:2147483001;pointer-events:none}';
+  document.head.appendChild(st);
+  window.nycFx = function (src) {
+    if (RM) return;
+    var W = innerWidth, H = innerHeight, x = W / 2, y = H / 3;
+    if (src && src.getBoundingClientRect && src !== document.body) { var r = src.getBoundingClientRect(); if (r.width && r.width < 400) { x = r.left + r.width / 2; y = r.top + r.height / 2; } }
+    var E = ['\uD83E\uDD96', '\uD83E\uDD95', '\uD83E\uDD96', '\uD83E\uDD95', '\uD83E\uDDF8'];
+    for (var i = 0; i < 16; i++) {
+      var s = document.createElement('span'); s.className = 'fxdino'; s.textContent = E[i % E.length];
+      s.style.left = (Math.random() * (W - 40)) + 'px'; s.style.fontSize = (26 + Math.random() * 22) + 'px';
+      s.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg');
+      s.style.animation = 'fxfall ' + (1.1 + Math.random() * 0.9) + 's cubic-bezier(.3,.1,.6,1) ' + (Math.random() * 0.35) + 's forwards';
+      document.body.appendChild(s); (function (n) { setTimeout(function () { n.remove(); }, 2700); })(s);
+    }
+    var c = document.createElement('canvas'); c.className = 'fxc'; c.width = W; c.height = H; document.body.appendChild(c);
+    var g = c.getContext('2d'), P = [], cols = ['#ff4d6d', '#ffd166', '#06d6a0', '#4cc9f0', '#b388ff', '#ff9f1c'];
+    function burst(bx, by, n) { var col = cols[Math.random() * cols.length | 0]; for (var k = 0; k < n; k++) { var a = Math.random() * 6.283, v = 2 + Math.random() * 5; P.push({ x: bx, y: by, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1, c: col }); } }
+    burst(x, y, 38);
+    setTimeout(function () { burst(W * 0.25 + Math.random() * W * 0.5, H * 0.2 + Math.random() * H * 0.2, 42); }, 180);
+    setTimeout(function () { burst(W * 0.2 + Math.random() * W * 0.6, H * 0.15 + Math.random() * H * 0.25, 42); }, 380);
+    var t0 = performance.now();
+    (function f(now) {
+      g.clearRect(0, 0, W, H);
+      P.forEach(function (p) { p.x += p.vx; p.y += p.vy; p.vy += 0.12; p.vx *= 0.985; p.l -= 0.016; if (p.l > 0) { g.globalAlpha = p.l; g.fillStyle = p.c; g.beginPath(); g.arc(p.x, p.y, 2.4, 0, 6.283); g.fill(); } });
+      g.globalAlpha = 1;
+      if (now - t0 < 1700) requestAnimationFrame(f); else c.remove();
+    })(t0);
+  };
 })();
 </script>
 </body>
