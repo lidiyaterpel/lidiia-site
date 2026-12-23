@@ -642,7 +642,10 @@
     "Db64V_Wt6iR",
     "DcDAGLRu5rg",
     "DgnwqgjPI_S",
-    "DfQYR6_iJD5"
+    "DfQYR6_iJD5",
+    "Dg8oMdGhYOu",
+    "DhGEcYPBs1g",
+    "DgrHXawufZd"
    ],
    "src": "",
    "status": "open",
@@ -2188,7 +2191,8 @@
    "note": "Coffee by day, cocktails by night, in one hall.",
    "price": "approx. $8 to 20 per drink",
    "posts": [
-    "DcFsEeGOMsg"
+    "DcFsEeGOMsg",
+    "DgiX4X-Tqmy"
    ],
    "src": "",
    "status": "open",
@@ -2726,7 +2730,8 @@
    "note": "Start on 84th St between 11th and 12th Ave, then turn onto 83rd. Look for the house at 1152 84th St, where the tradition began. A weekday around 8pm was fairly quiet.",
    "price": "",
    "posts": [
-    "Dg0MjibMDzZ"
+    "Dg0MjibMDzZ",
+    "DhOP_lhq-0e"
    ],
    "src": "",
    "status": "open",
@@ -2748,7 +2753,10 @@
    "price": "",
    "posts": [
     "DgESN6ds0U4",
-    "DfeSjgRsIbt"
+    "DfeSjgRsIbt",
+    "DhLT37IuYE3",
+    "Dg8doEDyfZe",
+    "Dg8a0deyv_l"
    ],
    "src": "",
    "status": "open",
@@ -2791,7 +2799,10 @@
    "note": "A Gossip Girl hotel with a big tree in the courtyard, festive interiors and boozy hot chocolate, without the Rockefeller crowds.",
    "price": "to see, drinks extra",
    "posts": [
-    "DgrCMnLROOD"
+    "DgrCMnLROOD",
+    "DhIekGUG52q",
+    "Dg5LvI8IfNF",
+    "Dg-etLGkYj6"
    ],
    "src": "",
    "status": "open",
@@ -2812,7 +2823,8 @@
    "note": "Famous, elaborate holiday window displays on Fifth Avenue, right by Central Park.",
    "price": "",
    "posts": [
-    "Dg1KhIVqSTU"
+    "Dg1KhIVqSTU",
+    "DhMO18piyAx"
    ],
    "src": "",
    "status": "open",
@@ -2938,7 +2950,8 @@
    "price": "approx. $60 to 100",
    "posts": [
     "Dgu1O_WBJnK",
-    "DgqicM5Pupo"
+    "DgqicM5Pupo",
+    "Dg0q8fKDOAr"
    ],
    "src": "",
    "status": "open",
@@ -3317,6 +3330,257 @@
    "with": "",
    "when": "",
    "cost": "check"
+  },
+  {
+   "t": "Saks Fifth Avenue Holiday Light Show",
+   "c": "events",
+   "area": "Midtown, Manhattan",
+   "addr": "611 5th Ave",
+   "note": "The facade light show runs every 10 minutes, daily from 5pm to 11pm, from November 23, 2026 to January 4, 2027.",
+   "price": "",
+   "posts": [
+    "DgGvcX_t-RX",
+    "DgGsptLt03I"
+   ],
+   "src": "",
+   "status": "open",
+   "with": "",
+   "when": "",
+   "holiday": true,
+   "cost": "free",
+   "ll": [
+    40.758,
+    -73.977
+   ]
+  },
+  {
+   "t": "Union Square Holiday Market",
+   "c": "events",
+   "area": "Union Square, Manhattan",
+   "addr": "9 Union Square, 14th St & Broadway",
+   "note": "Open through December 24. Free to walk in, food stalls are extra: hot chocolate about $8, crispy dumplings $14.50, truffle fries $15.",
+   "price": "stalls extra",
+   "posts": [
+    "DhIoHzWu_pG",
+    "Dg2YrM2BbcF"
+   ],
+   "src": "",
+   "status": "open",
+   "with": "",
+   "when": "",
+   "holiday": true,
+   "cost": "free",
+   "ll": [
+    40.7359,
+    -73.9906
+   ]
+  },
+  {
+   "t": "New York Public Library: the Christmas tree inside",
+   "c": "art",
+   "area": "Bryant Park, Manhattan",
+   "addr": "476 5th Ave",
+   "note": "Free to walk in. Marble halls, a big Christmas tree and the Rose Reading Room, which people compare to a Harry Potter set.",
+   "price": "",
+   "posts": [
+    "Dg_XMtERQVu",
+    "Dg6NqAfA4PH",
+    "DhFyWOjEaCQ"
+   ],
+   "src": "",
+   "status": "open",
+   "with": "",
+   "when": "",
+   "holiday": true,
+   "cost": "free",
+   "ll": [
+    40.7532,
+    -73.9822
+   ]
+  },
+  {
+   "t": "Woolworth Building: Christmas tour",
+   "c": "art",
+   "area": "Tribeca, Manhattan",
+   "addr": "233 Broadway",
+   "note": "A 90-minute tour of the lobby and upper floors, dressed up for the holidays.",
+   "price": "$45 per person",
+   "posts": [
+    "DhIqRv4I0v4"
+   ],
+   "src": "",
+   "status": "open",
+   "with": "",
+   "when": "",
+   "holiday": true,
+   "cost": "paid",
+   "ll": [
+    40.7126,
+    -74.008
+   ]
+  },
+  {
+   "t": "The Floating Christmas Tree in Jersey City",
+   "c": "outdoors",
+   "area": "Jersey City, NJ",
+   "addr": "Newport PATH station",
+   "note": "A Christmas tree that looks like it floats, right outside the Newport PATH stop. Worth checking it is still up after the holidays.",
+   "price": "",
+   "posts": [
+    "DhL_kkqNj6a",
+    "DhMA9BCJlj9"
+   ],
+   "src": "",
+   "status": "open",
+   "with": "",
+   "when": "",
+   "holiday": true,
+   "cost": "free",
+   "ll": [
+    40.7268,
+    -74.0338
+   ]
+  },
+  {
+   "t": "Project 91: New Year's Eve in an old bank vault",
+   "c": "events",
+   "area": "Williamsburg, Brooklyn",
+   "addr": "175 Broadway",
+   "note": "NYE party in the former Williamsburgh Savings Bank, three floors of Art Deco marble, a headline Chromeo set, a five hour open bar and a DJ set inside the original vault. Up to 25% off through NYbucketlist.",
+   "price": "tickets, check the link",
+   "posts": [
+    "DhQQZPABAic"
+   ],
+   "src": "",
+   "status": "open",
+   "with": "",
+   "when": "December 31",
+   "cost": "paid",
+   "ll": [
+    40.7099,
+    -73.9622
+   ]
+  },
+  {
+   "t": "Peacock Alley at the Waldorf Astoria",
+   "c": "bars",
+   "area": "Midtown East, Manhattan",
+   "addr": "301 Park Ave",
+   "note": "Cocktails and live piano in the restored Waldorf, which reopened in July 2025 after an eight-year restoration. Dress up for it.",
+   "price": "approx. $20 to 30 per drink",
+   "posts": [
+    "DhPHBGOtdCl"
+   ],
+   "src": "",
+   "status": "open",
+   "with": "",
+   "when": "",
+   "holiday": true,
+   "cost": "paid",
+   "ll": [
+    40.7565,
+    -73.9743
+   ]
+  },
+  {
+   "t": "Emilio's Ballato: the Nolita red sauce classic",
+   "c": "food",
+   "area": "NoLIta, Manhattan",
+   "addr": "55 E Houston St",
+   "note": "No reservations, just a queue on the street, even in the cold. The veal parmesan is huge and the shrimp pasta and mozzarella with roasted peppers are the other orders.",
+   "price": "approx. $50 to 90",
+   "posts": [
+    "DhIuTIsi5C4"
+   ],
+   "src": "",
+   "status": "open",
+   "with": "",
+   "when": "",
+   "cost": "paid",
+   "ll": [
+    40.7247,
+    -73.9946
+   ]
+  },
+  {
+   "t": "ÓOL Taller de Cacao: the cacao cafe",
+   "c": "food",
+   "area": "SoHo, Manhattan",
+   "addr": "178 Spring St",
+   "note": "A cacao cafe aimed at people who like real chocolate. Tip: if bitter is not for you, ask for the Ecuador cacao.",
+   "price": "",
+   "posts": [
+    "DhMKn1_RG7H"
+   ],
+   "src": "",
+   "status": "open",
+   "with": "",
+   "when": "",
+   "cost": "paid",
+   "ll": [
+    40.7234,
+    -74.0
+   ]
+  },
+  {
+   "t": "Porto Rico Importing Co: coffee in an old bakery",
+   "c": "food",
+   "area": "West Village, Manhattan",
+   "addr": "201 Bleecker St",
+   "note": "A coffee shop in what used to be the Longo family's Italian bakery.",
+   "price": "",
+   "posts": [
+    "Dg5T9LIxs1U"
+   ],
+   "src": "",
+   "status": "open",
+   "with": "",
+   "when": "",
+   "cost": "paid",
+   "ll": [
+    40.7298,
+    -74.0003
+   ]
+  },
+  {
+   "t": "The Drama Book Shop",
+   "c": "art",
+   "area": "Midtown West, Manhattan",
+   "addr": "266 W 39th St",
+   "note": "One of the biggest theatre bookshops, with a ribbon of thousands of scripts running overhead. Sometimes hosts readings of new Broadway plays.",
+   "price": "",
+   "posts": [
+    "Dg-__G3vihE"
+   ],
+   "src": "",
+   "status": "open",
+   "with": "",
+   "when": "",
+   "cost": "free",
+   "ll": [
+    40.7541,
+    -73.9915
+   ]
+  },
+  {
+   "t": "The Surrogate's Court: a Beaux-Arts hall",
+   "c": "art",
+   "area": "Civic Center, Manhattan",
+   "addr": "31 Chambers St",
+   "note": "A grand Beaux-Arts building you can step into for a look. It is a working courthouse, so be quiet and respectful.",
+   "price": "",
+   "posts": [
+    "DhB3ha9hLU-"
+   ],
+   "src": "",
+   "status": "open",
+   "with": "",
+   "when": "",
+   "cost": "free",
+   "ll": [
+    40.7133,
+    -74.0045
+   ]
   }
  ],
  "noembed": [
