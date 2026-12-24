@@ -440,7 +440,7 @@ function matches(a) {
   if (onlyPicked && !picked.has(a.id)) return false;
   if (onlyFree && a.cost !== 'free') return false;
   if (!query) return true;
-  const hay = (a.t + ' ' + a.area + ' ' + a.addr + ' ' + a.note + ' ' + a.price + ' ' + (a.cost || '') + ' ' + (a.src || '') + ' ' + (a['with'] || '') + ' ' + CATS[a.c].label).toLowerCase();
+  const hay = (a.t + ' ' + a.area + ' ' + a.addr + ' ' + a.note + ' ' + a.price + ' ' + (a.cost || '') + ' ' + (a.src || '') + ' ' + (a['with'] || '') + ' ' + (a.kw || '') + ' ' + CATS[a.c].label).toLowerCase();
   return query.toLowerCase().split(/\s+/).filter(Boolean).every(w => hay.includes(w));
 }
 

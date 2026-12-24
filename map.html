@@ -231,7 +231,7 @@ function matches(a) {
   if (st.holiday && !a.holiday) return false;
   if (st.free && a.cost !== 'free') return false;
   if (st.mine && !picked.has(a.id)) return false;
-  if (st.q) { const h = (a.t + ' ' + (a.area || '') + ' ' + (a.note || '') + ' ' + (a.addr || '')).toLowerCase(); if (!h.includes(st.q)) return false; }
+  if (st.q) { const h = (a.t + ' ' + (a.area || '') + ' ' + (a.note || '') + ' ' + (a.addr || '') + ' ' + (a.kw || '') + ' ' + ((CATS[a.c] || {}).label || '')).toLowerCase(); if (!st.q.split(/\s+/).filter(Boolean).every(w => h.includes(w))) return false; }
   return true;
 }
 function costTag(a) {

@@ -194,7 +194,8 @@
    "ll": [
     40.73173,
     -74.00341
-   ]
+   ],
+   "kw": "french salt hanks"
   },
   {
    "t": "Croton: American tavern by Bryant Park",
@@ -260,8 +261,8 @@
   {
    "t": "Arcane Estate Coffee: top 100 coffee shops worldwide",
    "c": "food",
-   "area": "Manhattan",
-   "addr": "",
+   "area": "West Village, Manhattan",
+   "addr": "37 Cornelia St",
    "note": "Made a global top-100 list in under a year. Own coffee farms, roast in house. A 20-minute line, which the post says is worth it.",
    "price": "approx. $6 to 12",
    "posts": [
@@ -272,7 +273,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7313,
+    -74.0031
+   ]
   },
   {
    "t": "Ladurée SoHo: tea in the secret garden",
@@ -337,8 +342,8 @@
   {
    "t": "Ariston Flowers & Cafe: coffee among flowers",
    "c": "food",
-   "area": "Manhattan",
-   "addr": "",
+   "area": "Union Square, Manhattan",
+   "addr": "78 5th Ave",
    "note": "A café tucked inside a flower shop.",
    "price": "approx. $10 to 20",
    "posts": [
@@ -350,7 +355,12 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7358,
+    -73.9942
+   ],
+   "kw": "flowers café flower shop cozy coffee thrift shopping wonderland"
   },
   {
    "t": "Molly's Coffee House: crepes",
@@ -388,13 +398,14 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "kw": "cars coffee vintage record music hangout"
   },
   {
    "t": "Salswee: fruit cakes and odd pastries",
    "c": "food",
-   "area": "Manhattan",
-   "addr": "",
+   "area": "Midtown, Manhattan",
+   "addr": "1407 Broadway",
    "note": "Open 7am to 8pm daily. Cute fruit cakes with fresh fillings, lattes, and pastries you don't see elsewhere.",
    "price": "approx. $10 to 25",
    "posts": [
@@ -404,7 +415,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7535,
+    -73.9876
+   ]
   },
   {
    "t": "Printemps NYC: brunch, then oysters at sunset",
@@ -445,7 +460,8 @@
    "ll": [
     40.7264,
     -73.9919
-   ]
+   ],
+   "kw": "great jones atelie jolie desserts coffee"
   },
   {
    "t": "Healthy NYC restaurants: the shortlist",
@@ -520,32 +536,36 @@
    ]
   },
   {
-   "t": "Azure Day Party: Williamsburg rooftop party",
+   "t": "Azure Day Party: Williamsburg rooftop parties",
    "c": "bars",
    "area": "Williamsburg, Brooklyn",
-   "addr": "",
-   "note": "Daytime rooftop party with a DJ, sunsets, recurring events that often sell out.",
-   "price": "approx. $20 to 50 entry, drinks extra",
+   "addr": "96 Wythe Ave (Arlo Williamsburg rooftop)",
+   "note": "The New Year's Eve edition is on December 31 at the Arlo Williamsburg: a 2 hour open bar, 3 floors including the water tower for the midnight skyline, 3 stages, 18 DJs and The Knocks headlining. The rest of the year it is a daytime rooftop party with sunsets.",
+   "price": "tickets vary, check the link",
    "posts": [
     "DbGrU6ZKw8h",
     "DZVo6EUKUnr",
     "DYU9dpORJ0M",
     "DXceh6IETkm",
-    "DUlqubyEvPf"
+    "DUlqubyEvPf",
+    "DhBOvfGEi9U"
    ],
    "src": "",
    "status": "open",
    "with": "",
-   "when": "",
+   "when": "December 31",
    "cost": "paid",
-   "hidden": "spring"
+   "ll": [
+    40.7217,
+    -73.9587
+   ]
   },
   {
    "t": "Riva Sunset: “best rooftop in the city”",
    "c": "bars",
-   "area": "Brooklyn",
-   "addr": "",
-   "note": "A Brooklyn rooftop the post argues beats anything in Manhattan.",
+   "area": "Williamsburg, Brooklyn",
+   "addr": "96 Wythe Ave (Arlo Williamsburg rooftop)",
+   "note": "A Brooklyn rooftop the post argues beats anything in Manhattan. It is the Saturday sunset party on the Arlo Williamsburg rooftop, 21+.",
    "price": "approx. $18 to 25 per drink",
    "posts": [
     "DbLlQBDRs-o"
@@ -554,7 +574,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7217,
+    -73.9587
+   ]
   },
   {
    "t": "The Guardian: 22nd-floor rooftop at W Union Square",
@@ -601,9 +625,9 @@
   {
    "t": "Concrete Shoals: a floating bar on the water",
    "c": "bars",
-   "area": "Brooklyn waterfront",
-   "addr": "",
-   "note": "A dock bar right on the water with front-row Manhattan skyline views. Reads like a hidden escape inside the city.",
+   "area": "Brooklyn Bridge Park",
+   "addr": "159 Bridge Park Dr",
+   "note": "A dock bar right on the water with front-row Manhattan skyline views. Reads like a hidden escape inside the city. Reservation only, you get a gate code by text. Seasonal, so check it is open.",
    "price": "approx. $15 to 20 per drink",
    "posts": [
     "DXjrvvtkYyb"
@@ -612,7 +636,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.6995,
+    -73.999
+   ]
   },
   {
    "t": "Paraiso Sunset: rooftop sunset party",
@@ -655,7 +683,8 @@
    "ll": [
     40.7112,
     -74.0066
-   ]
+   ],
+   "kw": "christmas brunch downtown beekman nassau victorian atrium temple court historic hotel bars cocktails lobby chelsea holiday decor concierge"
   },
   {
    "t": "The Skylark: 30th-floor rooftop",
@@ -714,7 +743,7 @@
    "c": "film",
    "area": "Cinemas across NYC",
    "addr": "",
-   "note": "Opens Friday, December 18. The third Dune film, directed by Denis Villeneuve. Best on the biggest screen you can find.",
+   "note": "In theaters since Friday, December 18. The third Dune film, directed by Denis Villeneuve. Best on the biggest screen you can find.",
    "price": "approx. $18 to 30",
    "posts": [
     "DgVhY4pCLze",
@@ -733,7 +762,7 @@
    "c": "film",
    "area": "Cinemas across NYC",
    "addr": "",
-   "note": "Opens Friday, December 18, the same day as Dune.",
+   "note": "In theaters since Friday, December 18, the same day as Dune.",
    "price": "approx. $18 to 30",
    "posts": [
     "DgkLuTTCNfo"
@@ -828,7 +857,8 @@
    "with": "",
    "when": "",
    "cost": "check",
-   "holiday": true
+   "holiday": true,
+   "kw": "home alone cinema"
   },
   {
    "t": "Bryant Park Movie Nights",
@@ -1266,7 +1296,8 @@
     40.7829,
     -73.9654
    ],
-   "llx": true
+   "llx": true,
+   "kw": "snow park walk bridge castle rink gapstow belvedere lake pond wollman skating bethesda terrace boathouse central fall"
   },
   {
    "t": "Cherry blossoms on the Bridal Path, Central Park",
@@ -1600,7 +1631,8 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "kw": "whale humpback hudson river sightings harbor breaching"
   },
   {
    "t": "Hamilton Park: skyline sunset from Jersey",
@@ -1884,8 +1916,8 @@
   {
    "t": "Crazy Pizza: dinner that turns into a dance party",
    "c": "food",
-   "area": "Manhattan",
-   "addr": "",
+   "area": "SoHo, Manhattan",
+   "addr": "218 Lafayette St",
    "note": "Pizza with a show. Pitched as a birthday dinner, girls night or a loud date where you end up dancing between courses.",
    "price": "approx. $50 to 80",
    "posts": [
@@ -1895,7 +1927,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7213,
+    -73.9967
+   ]
   },
   {
    "t": "HED NYC: Thai fine dining",
@@ -2022,8 +2058,8 @@
   {
    "t": "Banh by Lauren: the pastry worth the trip",
    "c": "food",
-   "area": "Manhattan",
-   "addr": "",
+   "area": "Two Bridges, Manhattan",
+   "addr": "42 Market St",
    "note": "Singled out by the New York Times, and by the person who saved it. Go for the pastry, not a full meal.",
    "price": "approx. $8 to 15",
    "posts": [
@@ -2033,7 +2069,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7122,
+    -73.9942
+   ]
   },
   {
    "t": "Italian cafe in Brooklyn for ricotta pancakes",
@@ -2181,7 +2221,8 @@
    "ll": [
     40.7437,
     -73.9892
-   ]
+   ],
+   "kw": "christmas themed restaurants decorations holiday bars oscar wilde"
   },
   {
    "t": "Conwell Coffee & Cocktail Hall",
@@ -2202,7 +2243,8 @@
    "ll": [
     40.705,
     -74.01
-   ]
+   ],
+   "kw": "christmas conwell coffee hall hanover fidi cafe"
   },
   {
    "t": "Terrace at Edition: dinner above Times Square",
@@ -2227,8 +2269,8 @@
   {
    "t": "Old Mates",
    "c": "bars",
-   "area": "Manhattan",
-   "addr": "",
+   "area": "Financial District, Manhattan",
+   "addr": "170 John St",
    "note": "Saved with one line: you are not going to find Mr. Big here. Read that as a neighbourhood bar, not a scene.",
    "price": "approx. $10 to 18 per drink",
    "posts": [
@@ -2238,7 +2280,11 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7066,
+    -74.003
+   ]
   },
   {
    "t": "Rooftop shortlists worth keeping",
@@ -2320,7 +2366,8 @@
    "ll": [
     40.7794,
     -73.9632
-   ]
+   ],
+   "kw": "museum metropolitan romantic friday saturday nights christmas"
   },
   {
    "t": "Bust of Sylvette: a Picasso hiding in plain sight",
@@ -2699,7 +2746,8 @@
    "ll": [
     40.76,
     -73.9799
-   ]
+   ],
+   "kw": "rockettes radio city music hall christmas spectacular tickets"
   },
   {
    "t": "Bryant Park Winter Village: free-entry skating and holiday shops",
@@ -2720,7 +2768,8 @@
    "ll": [
     40.7536,
     -73.9832
-   ]
+   ],
+   "kw": "tree lighting winter village bank of america free"
   },
   {
    "t": "Dyker Heights: the over-the-top Christmas houses",
@@ -2742,7 +2791,8 @@
    "ll": [
     40.6193,
     -74.0112
-   ]
+   ],
+   "kw": "dyker heights brooklyn christmas houses lights santa decorating"
   },
   {
    "t": "Upper East Side Christmas stoop walk",
@@ -2768,7 +2818,8 @@
     40.7745,
     -73.9625
    ],
-   "llx": true
+   "llx": true,
+   "kw": "upper east side christmas stoop walking tour madison central park columbus circle skating museum shops flagship holiday walk decorations carolers houses free ribbon birley bakery chocolate pastry"
   },
   {
    "t": "The Christmas tree at the Stock Exchange",
@@ -2789,7 +2840,8 @@
    "ll": [
     40.7069,
     -74.0113
-   ]
+   ],
+   "kw": "tree lights rockefeller christmas movie architecture"
   },
   {
    "t": "Lotte New York Palace: the courtyard Christmas tree",
@@ -2813,7 +2865,8 @@
    "ll": [
     40.7585,
     -73.9745
-   ]
+   ],
+   "kw": "gossip girl tree lotte palace madison christmas chocolate holiday hidden breakfast brunch villard lights rainy"
   },
   {
    "t": "Fifth Avenue holiday windows: Bergdorf Goodman",
@@ -2835,7 +2888,8 @@
    "ll": [
     40.7639,
     -73.9737
-   ]
+   ],
+   "kw": "bergdorf goodman window displays holiday fifth avenue decor christmas"
   },
   {
    "t": "L'Avenue at Saks: dinner facing the Rockefeller tree",
@@ -2856,7 +2910,8 @@
    "ll": [
     40.7581,
     -73.9763
-   ]
+   ],
+   "kw": "saks tree rockefeller lavenue french cuisine holiday"
   },
   {
    "t": "Lillie's Victorian Establishment: thousands of twinkle lights",
@@ -2877,7 +2932,8 @@
    "ll": [
     40.7371,
     -73.9907
-   ]
+   ],
+   "kw": "christmas margarita lillies victorian lights restaurant"
   },
   {
    "t": "Rolf's: the famous Christmas restaurant",
@@ -2898,7 +2954,8 @@
    "ll": [
     40.7365,
     -73.9855
-   ]
+   ],
+   "kw": "christmas restaurant decorations rolfs ornaments lights papillon"
   },
   {
    "t": "Frosty's: four floors of Christmas pop-up bar",
@@ -2919,7 +2976,8 @@
    "ll": [
     40.7596,
     -73.9852
-   ]
+   ],
+   "kw": "pop-up frostys broadway christmas festive drinks"
   },
   {
    "t": "4 Charles Prime Rib",
@@ -2939,7 +2997,8 @@
    "ll": [
     40.7336,
     -74.0038
-   ]
+   ],
+   "kw": "charles prime restaurant"
   },
   {
    "t": "Boucherie: a little Paris on the Upper West Side",
@@ -2962,7 +3021,8 @@
    "ll": [
     40.7857,
     -73.9694
-   ]
+   ],
+   "kw": "restaurant holiday dining boucherie upper west side reservations christmas parisian stained glass tree"
   },
   {
    "t": "Ralph's Coffee: a mansion on Madison Avenue",
@@ -2982,7 +3042,8 @@
    "ll": [
     40.7739,
     -73.964
-   ]
+   ],
+   "kw": "ralphs coffee ralph lauren madison avenue upper east side"
   },
   {
    "t": "Lady M Bakery",
@@ -2998,7 +3059,8 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "kw": "lady m bakery matcha cake"
   },
   {
    "t": "Lafayette: bakery in SoHo",
@@ -3018,13 +3080,14 @@
    "ll": [
     40.7265,
     -73.9925
-   ]
+   ],
+   "kw": "lafayette bakery soho"
   },
   {
    "t": "Shaver Hall: food hall",
    "c": "food",
    "area": "Midtown, Manhattan",
-   "addr": "",
+   "addr": "424 5th Ave",
    "note": "A food hall saved from a post.",
    "price": "approx. $15 to 30",
    "posts": [
@@ -3034,7 +3097,12 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.7523,
+    -73.9822
+   ],
+   "kw": "shaver food hall"
   },
   {
    "t": "Miznon: Israeli street food at Chelsea Market",
@@ -3054,7 +3122,8 @@
    "ll": [
     40.7424,
     -74.0061
-   ]
+   ],
+   "kw": "street food miznon chelsea market israeli pita"
   },
   {
    "t": "Puglia: a lively Italian group dinner",
@@ -3074,7 +3143,8 @@
    "ll": [
     40.7189,
     -73.9967
-   ]
+   ],
+   "kw": "italian puglia dinner restaurants"
   },
   {
    "t": "Pasta de Pasta: the cheese wheel pasta window",
@@ -3094,7 +3164,8 @@
    "ll": [
     40.7288,
     -73.984
-   ]
+   ],
+   "kw": "pasta cheese wheel de"
   },
   {
    "t": "Nespresso speakeasy behind a giant portrait",
@@ -3115,14 +3186,15 @@
     40.741,
     -73.9897
    ],
-   "llx": true
+   "llx": true,
+   "kw": "speakeasy flatiron coffee mocktails portrait"
   },
   {
    "t": "Rye by Martin Auer: the much talked about bread",
    "c": "food",
-   "area": "Manhattan",
-   "addr": "",
-   "note": "A bakery where coffee and three toasts came to $34. Pricey, but the post says it was tasty.",
+   "area": "SoHo, Manhattan",
+   "addr": "285 Lafayette St",
+   "note": "A bakery where coffee and three toasts came to $34. Pricey, but the post says it was tasty. The loaf is a single 100% rye sourdough at $60.",
    "price": "about $34 for coffee and 3 toasts",
    "posts": [
     "Dflor-NunSv"
@@ -3131,7 +3203,12 @@
    "status": "open",
    "with": "",
    "when": "",
-   "cost": "paid"
+   "cost": "paid",
+   "ll": [
+    40.724,
+    -73.9965
+   ],
+   "kw": "bread rye martin auer toast"
   },
   {
    "t": "Pete's Tavern: one of the oldest bars in the city",
@@ -3152,7 +3229,8 @@
    "ll": [
     40.7365,
     -73.9861
-   ]
+   ],
+   "kw": "petes tavern oldest bars holidays"
   },
   {
    "t": "Overstory: cocktails on the 64th floor",
@@ -3192,14 +3270,15 @@
    "ll": [
     40.7813,
     -73.96
-   ]
+   ],
+   "kw": "neue galerie museum klimt adele bloch-bauer german austrian design"
   },
   {
-   "t": "Salon 94: two free shows in a mansion",
+   "t": "Salon 94: free shows in a mansion",
    "c": "art",
    "area": "Upper East Side, Manhattan",
    "addr": "3 E 89th St",
-   "note": "Karon Davis sculptures and Ludovic Nkoth paintings, through December 19, 2026. Wednesday to Saturday, 11am to 6pm.",
+   "note": "The Karon Davis and Ludovic Nkoth shows ended on December 19, 2026. Free to visit Wednesday to Saturday, 11am to 6pm, so check what they are showing next.",
    "price": "",
    "posts": [
     "DfpYeolsB4W"
@@ -3212,7 +3291,8 @@
    "ll": [
     40.7837,
     -73.9579
-   ]
+   ],
+   "kw": "salon free exhibitions mansion upper east side karon davis sculptures"
   },
   {
    "t": "110 East 42nd: a hidden 1923 banking hall",
@@ -3252,7 +3332,8 @@
    "ll": [
     40.7729,
     -73.9843
-   ]
+   ],
+   "kw": "metropolitan opera free tickets"
   },
   {
    "t": "George Washington Birthday Ball at the Metropolitan Club",
@@ -3272,7 +3353,8 @@
    "ll": [
     40.7646,
     -73.9726
-   ]
+   ],
+   "kw": "ball club morgans tickets nights"
   },
   {
    "t": "Colebrookdale Railroad: a vintage train ride",
@@ -3351,14 +3433,15 @@
    "ll": [
     40.758,
     -73.977
-   ]
+   ],
+   "kw": "saks fifth avenue holiday light show rockefeller"
   },
   {
    "t": "Union Square Holiday Market",
    "c": "events",
    "area": "Union Square, Manhattan",
    "addr": "9 Union Square, 14th St & Broadway",
-   "note": "Open through December 24. Free to walk in, food stalls are extra: hot chocolate about $8, crispy dumplings $14.50, truffle fries $15.",
+   "note": "Last day is December 24. Free to walk in, food stalls are extra: hot chocolate about $8, crispy dumplings $14.50, truffle fries $15.",
    "price": "stalls extra",
    "posts": [
     "DhIoHzWu_pG",
@@ -3373,7 +3456,8 @@
    "ll": [
     40.7359,
     -73.9906
-   ]
+   ],
+   "kw": "union square holiday market chocolate dumplings fries crepe cookie christmas park"
   },
   {
    "t": "New York Public Library: the Christmas tree inside",
@@ -3396,7 +3480,8 @@
    "ll": [
     40.7532,
     -73.9822
-   ]
+   ],
+   "kw": "christmas library bryant park public tree marble halls hogwarts magical rockefeller hotel pierre lotte palace waldorf"
   },
   {
    "t": "Woolworth Building: Christmas tour",
@@ -3417,7 +3502,8 @@
    "ll": [
     40.7126,
     -74.008
-   ]
+   ],
+   "kw": "woolworth building tour christmas architecture"
   },
   {
    "t": "The Floating Christmas Tree in Jersey City",
@@ -3439,7 +3525,8 @@
    "ll": [
     40.7268,
     -74.0338
-   ]
+   ],
+   "kw": "jersey christmas tree newport path floating"
   },
   {
    "t": "Project 91: New Year's Eve in an old bank vault",
@@ -3459,7 +3546,8 @@
    "ll": [
     40.7099,
     -73.9622
-   ]
+   ],
+   "kw": "vault party williamsburgh savings bank chromeo nye"
   },
   {
    "t": "Peacock Alley at the Waldorf Astoria",
@@ -3480,7 +3568,8 @@
    "ll": [
     40.7565,
     -73.9743
-   ]
+   ],
+   "kw": "peacock alley waldorf astoria cocktails piano date night"
   },
   {
    "t": "Emilio's Ballato: the Nolita red sauce classic",
@@ -3500,7 +3589,8 @@
    "ll": [
     40.7247,
     -73.9946
-   ]
+   ],
+   "kw": "emilios ballato italian restaurant"
   },
   {
    "t": "ÓOL Taller de Cacao: the cacao cafe",
@@ -3520,7 +3610,8 @@
    "ll": [
     40.7234,
     -74.0
-   ]
+   ],
+   "kw": "cacao chocolate hot taller"
   },
   {
    "t": "Porto Rico Importing Co: coffee in an old bakery",
@@ -3540,7 +3631,8 @@
    "ll": [
     40.7298,
     -74.0003
-   ]
+   ],
+   "kw": "coffee porto rico importing bleecker"
   },
   {
    "t": "The Drama Book Shop",
@@ -3560,7 +3652,8 @@
    "ll": [
     40.7541,
     -73.9915
-   ]
+   ],
+   "kw": "bookshop drama book shop theater plays"
   },
   {
    "t": "The Surrogate's Court: a Beaux-Arts hall",
@@ -3580,7 +3673,8 @@
    "ll": [
     40.7133,
     -74.0045
-   ]
+   ],
+   "kw": "surrogates court beaux-arts architecture"
   },
   {
    "t": "Christmas Cottage: the oldest Christmas shop in the city",
@@ -3601,7 +3695,8 @@
    "ll": [
     40.7648,
     -73.981
-   ]
+   ],
+   "kw": "christmas cottage ornaments baubles decorations tree bryant park fifth avenue shop ornament shop store"
   }
  ],
  "noembed": [
