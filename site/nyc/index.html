@@ -347,11 +347,11 @@ map.on('click', () => { if (st.sel != null) closeItem(); });
 function chipsHtml() {
   const n = picked.size;
   let h = '<button class="chip' + (st.cat === 'all' && !st.holiday && !st.free && !st.mine && !st.been ? ' on' : '') + '" data-k="all">All</button>';
+  h += '<button class="chip been' + (st.been ? ' on' : '') + '" data-k="been">&#10003; Been there (' + nBeen + ')</button>';
   h += '<button class="chip holiday' + (st.holiday ? ' on' : '') + '" data-k="holiday"><i class="ci" style="background:#15803d">🎄</i>Holiday</button>';
   Object.keys(CATS).forEach(k => { h += '<button class="chip' + (st.cat === k ? ' on' : '') + '" data-k="c:' + k + '"><i class="ci" style="background:' + ((CATS[k] || {}).color || '#888') + '">' + (EMO[k] || '') + '</i>' + esc(CATS[k].label) + '</button>'; });
   h += '<button class="chip free' + (st.free ? ' on' : '') + '" data-k="free">Free</button>';
   h += '<button class="chip picks' + (st.mine ? ' on' : '') + '" data-k="mine">&#9829; My picks' + (n ? ' (' + n + ')' : '') + '</button>';
-  h += '<button class="chip been' + (st.been ? ' on' : '') + '" data-k="been">&#10003; Been there (' + nBeen + ')</button>';
   $('chips').innerHTML = h;
 }
 $('chips').addEventListener('click', e => {
