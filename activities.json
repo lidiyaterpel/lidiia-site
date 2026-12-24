@@ -3680,7 +3680,7 @@
    "t": "Christmas Cottage: the oldest Christmas shop in the city",
    "c": "outdoors",
    "area": "Midtown, Manhattan",
-   "addr": "871 7th Ave",
+   "addr": "833 7th Ave",
    "note": "A tiny shop packed floor to ceiling with Christmas ornaments, open all year since 1985. The saved post also names more branches on Fifth Avenue and at Bryant Park's Christmas New York.",
    "price": "ornaments from a few dollars",
    "posts": [
@@ -3693,10 +3693,11 @@
    "holiday": true,
    "cost": "paid",
    "ll": [
-    40.7648,
-    -73.981
+    40.7637,
+    -73.9818
    ],
-   "kw": "christmas cottage ornaments baubles decorations tree bryant park fifth avenue shop ornament shop store"
+   "kw": "christmas cottage ornaments baubles decorations tree bryant park fifth avenue shop ornament shop store",
+   "llx": true
   }
  ],
  "noembed": [
