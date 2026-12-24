@@ -315,8 +315,8 @@ pins.forEach(a => {
   d.style.setProperty('--c', col(a));
   d.innerHTML = '<div class="bub"><i>' + emo(a) + '</i></div><span class="hrt">&#9829;</span><span class="lbl">' + esc(short(a.t)) + '</span>';
   d.addEventListener('click', e => { e.stopPropagation(); openItem(a.id, true); });
-  const tip = $('tip');
   d.addEventListener('mouseenter', () => {
+    const tip = $('tip');
     if (!tip || !matchMedia('(hover:hover)').matches) return;
     let n = a.note || ''; if (n.length > 170) n = n.slice(0, 167).replace(/\s+\S*$/, '') + '...';
     tip.innerHTML = '<span class="tg" style="background:' + col(a) + '">' + emo(a) + ' ' + esc((CATS[a.c] || {}).label || '') + '</span><b>' + esc(a.t) + '</b><div class="wh">' + esc((a.area || '') + (a.addr ? ' · ' + a.addr : '') + (a.when ? ' · ' + a.when : '')) + '</div>' + (n ? '<div>' + esc(n) + '</div>' : '') + (a.price ? '<div class="wh" style="margin:6px 0 0">' + esc(a.price) + '</div>' : '') + '<div class="more">Click the pin for photos and links</div>';
@@ -325,7 +325,7 @@ pins.forEach(a => {
     let y = r.top + r.height / 2 - h / 2; y = Math.max(8, Math.min(innerHeight - h - 8, y));
     tip.style.left = x + 'px'; tip.style.top = y + 'px'; tip.classList.add('on');
   });
-  d.addEventListener('mouseleave', () => { if (tip) tip.classList.remove('on'); });
+  d.addEventListener('mouseleave', () => { const tip = $('tip'); if (tip) tip.classList.remove('on'); });
   els.set(a.id, d);
   mks.set(a.id, new maplibregl.Marker({ element: d, anchor: 'bottom', pitchAlignment: 'viewport', rotationAlignment: 'viewport' }).setLngLat(spread(a)).addTo(map));
 });
