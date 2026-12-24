@@ -112,6 +112,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 .far .pin:hover .bub,.far .pin.sel .bub{transform:scale(1.5)}
 .far .pin .hrt{right:-8px;top:-10px}
 .pin.off{display:none}
+.pin:hover{z-index:9}
+.pin:hover .lbl{display:block}
+#tip{position:fixed;z-index:30;width:270px;background:#fff;border-radius:14px;box-shadow:0 10px 32px rgba(28,26,23,.28);padding:12px 14px;font-size:13px;line-height:1.4;color:var(--ink);pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
+#tip.on{opacity:1;transform:none}
+#tip .tg{font-size:11px;font-weight:700;color:#fff;border-radius:99px;padding:2px 8px;display:inline-block;margin-bottom:6px}
+#tip b{display:block;font-size:15px;line-height:1.25;margin-bottom:3px}
+#tip .wh{color:#7a7468;font-size:12px;margin-bottom:6px}
+#tip .more{margin-top:8px;font-size:11.5px;color:#9a8f80}
+@media (hover:none){#tip{display:none}}
 /* picks bar */
 .bar{position:fixed;z-index:35;left:calc(var(--panel) + 12px);bottom:34px;background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(28,26,23,.28);padding:10px 12px 10px 16px;display:none;align-items:center;gap:14px;font-weight:650}
 .bar.show{display:flex}
@@ -306,13 +315,24 @@ pins.forEach(a => {
   d.style.setProperty('--c', col(a));
   d.innerHTML = '<div class="bub"><i>' + emo(a) + '</i></div><span class="hrt">&#9829;</span><span class="lbl">' + esc(short(a.t)) + '</span>';
   d.addEventListener('click', e => { e.stopPropagation(); openItem(a.id, true); });
+  const tip = $('tip');
+  d.addEventListener('mouseenter', () => {
+    if (!tip || !matchMedia('(hover:hover)').matches) return;
+    let n = a.note || ''; if (n.length > 170) n = n.slice(0, 167).replace(/\s+\S*$/, '') + '...';
+    tip.innerHTML = '<span class="tg" style="background:' + col(a) + '">' + emo(a) + ' ' + esc((CATS[a.c] || {}).label || '') + '</span><b>' + esc(a.t) + '</b><div class="wh">' + esc((a.area || '') + (a.addr ? ' · ' + a.addr : '') + (a.when ? ' · ' + a.when : '')) + '</div>' + (n ? '<div>' + esc(n) + '</div>' : '') + (a.price ? '<div class="wh" style="margin:6px 0 0">' + esc(a.price) + '</div>' : '') + '<div class="more">Click the pin for photos and links</div>';
+    const r = d.getBoundingClientRect(), w = 270, h = tip.offsetHeight || 150;
+    let x = r.right + 12; if (x + w > innerWidth - 8) x = r.left - w - 12;
+    let y = r.top + r.height / 2 - h / 2; y = Math.max(8, Math.min(innerHeight - h - 8, y));
+    tip.style.left = x + 'px'; tip.style.top = y + 'px'; tip.classList.add('on');
+  });
+  d.addEventListener('mouseleave', () => { if (tip) tip.classList.remove('on'); });
   els.set(a.id, d);
   mks.set(a.id, new maplibregl.Marker({ element: d, anchor: 'bottom', pitchAlignment: 'viewport', rotationAlignment: 'viewport' }).setLngLat(spread(a)).addTo(map));
 });
 function zoomClass() {
   const z = map.getZoom(), b = document.body;
   b.classList.toggle('far', z < 13.1);
-  b.classList.toggle('near', z >= 15.4);
+  b.classList.toggle('near', z >= 14.8);
 }
 map.on('zoom', zoomClass);
 map.on('click', () => { if (st.sel != null) closeItem(); });
@@ -456,7 +476,7 @@ function fromHash() { const h = decodeURIComponent(location.hash.slice(1)); if (
 window.addEventListener('hashchange', () => { if (!fromHash() && !location.hash && st.sel != null) closeItem(); });
 if (location.hash) map.once('load', fromHash);
 </script>
-
+<div id="tip"></div>
 <style>
 dialog.own{border:0;border-radius:18px;padding:24px 22px 20px;max-width:400px;width:calc(100% - 32px);box-shadow:0 20px 60px rgba(0,0,0,.3);color:#1c1a17;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
 dialog.own::backdrop{background:rgba(28,26,23,.55)}
