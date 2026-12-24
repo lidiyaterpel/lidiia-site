@@ -112,6 +112,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .far .pin:hover .bub,.far .pin.sel .bub{transform:scale(1.5)}
 .far .pin .hrt{right:-8px;top:-10px}
 .pin.off{display:none}
+.pin.been .bub::after{content:'\2713';position:absolute;right:-7px;bottom:-5px;width:17px;height:17px;border-radius:50%;background:#15803d;color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;border:2px solid #fff;transform:rotate(45deg)}
+.bub{position:relative}
+.chip.been.on{background:#15803d;color:#fff;border-color:#15803d}
+.tag.beenhere{background:#dcfce7;color:#14532d}
 .pin:hover{z-index:9}
 .pin:hover .lbl{display:block}
 #tip{position:fixed;z-index:30;width:270px;background:#fff;border-radius:14px;box-shadow:0 10px 32px rgba(28,26,23,.28);padding:12px 14px;font-size:13px;line-height:1.4;color:var(--ink);pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
@@ -222,7 +226,8 @@ try { const names = JSON.parse(localStorage.getItem(KEY) || '[]'); DATA.forEach(
 function savePicks() { try { localStorage.setItem(KEY, JSON.stringify(DATA.filter(a => picked.has(a.id)).map(a => a.t))); } catch (e) {} }
 
 /* ---- state ---- */
-const st = { cat: 'all', holiday: false, free: false, mine: false, q: '', tab: 'map', sel: null };
+const st = { been: false, cat: 'all', holiday: false, free: false, mine: false, q: '', tab: 'map', sel: null };
+const nBeen = DATA.filter(a => a.been).length;
 const pins = DATA.filter(a => a.ll);
 const city = DATA.filter(a => !a.ll);
 const HOME = { center: [-73.9845, 40.7470], zoom: window.innerWidth < 820 ? 14.1 : 14.7, pitch: window.innerWidth < 820 ? 56 : 62, bearing: -29 };
@@ -236,6 +241,7 @@ const JUMPS = [
 ];
 
 function matches(a) {
+  if (st.been) { if (!a.been) return false; } else if (a.been && !a.again) return false;
   if (st.cat !== 'all' && a.c !== st.cat) return false;
   if (st.holiday && !a.holiday) return false;
   if (st.free && a.cost !== 'free') return false;
@@ -311,7 +317,7 @@ function spread(a) {
 const els = new Map(), mks = new Map();
 pins.forEach(a => {
   const d = document.createElement('div');
-  d.className = 'pin' + (a.llx ? ' guess' : '');
+  d.className = 'pin' + (a.llx ? ' guess' : '') + (a.been ? ' been' : '');
   d.style.setProperty('--c', col(a));
   d.innerHTML = '<div class="bub"><i>' + emo(a) + '</i></div><span class="hrt">&#9829;</span><span class="lbl">' + esc(short(a.t)) + '</span>';
   d.addEventListener('click', e => { e.stopPropagation(); openItem(a.id, true); });
@@ -319,7 +325,7 @@ pins.forEach(a => {
     const tip = $('tip');
     if (!tip || !matchMedia('(hover:hover)').matches) return;
     let n = a.note || ''; if (n.length > 170) n = n.slice(0, 167).replace(/\s+\S*$/, '') + '...';
-    tip.innerHTML = '<span class="tg" style="background:' + col(a) + '">' + emo(a) + ' ' + esc((CATS[a.c] || {}).label || '') + '</span><b>' + esc(a.t) + '</b><div class="wh">' + esc((a.area || '') + (a.addr ? ' · ' + a.addr : '') + (a.when ? ' · ' + a.when : '')) + '</div>' + (n ? '<div>' + esc(n) + '</div>' : '') + (a.price ? '<div class="wh" style="margin:6px 0 0">' + esc(a.price) + '</div>' : '') + '<div class="more">Click the pin for photos and links</div>';
+    tip.innerHTML = '<span class="tg" style="background:' + col(a) + '">' + emo(a) + ' ' + esc((CATS[a.c] || {}).label || '') + '</span>' + (a.been ? ' <span class="tg" style="background:#15803d">&#10003; been here</span>' : '') + '<b>' + esc(a.t) + '</b><div class="wh">' + esc((a.area || '') + (a.addr ? ' · ' + a.addr : '') + (a.when ? ' · ' + a.when : '')) + '</div>' + (n ? '<div>' + esc(n) + '</div>' : '') + (a.price ? '<div class="wh" style="margin:6px 0 0">' + esc(a.price) + '</div>' : '') + '<div class="more">Click the pin for photos and links</div>';
     const r = d.getBoundingClientRect(), w = 270, h = tip.offsetHeight || 150;
     let x = r.right + 12; if (x + w > innerWidth - 8) x = r.left - w - 12;
     let y = r.top + r.height / 2 - h / 2; y = Math.max(8, Math.min(innerHeight - h - 8, y));
@@ -340,19 +346,21 @@ map.on('click', () => { if (st.sel != null) closeItem(); });
 /* ---- filters ---- */
 function chipsHtml() {
   const n = picked.size;
-  let h = '<button class="chip' + (st.cat === 'all' && !st.holiday && !st.free && !st.mine ? ' on' : '') + '" data-k="all">All</button>';
+  let h = '<button class="chip' + (st.cat === 'all' && !st.holiday && !st.free && !st.mine && !st.been ? ' on' : '') + '" data-k="all">All</button>';
   h += '<button class="chip holiday' + (st.holiday ? ' on' : '') + '" data-k="holiday"><i class="ci" style="background:#15803d">🎄</i>Holiday</button>';
   Object.keys(CATS).forEach(k => { h += '<button class="chip' + (st.cat === k ? ' on' : '') + '" data-k="c:' + k + '"><i class="ci" style="background:' + ((CATS[k] || {}).color || '#888') + '">' + (EMO[k] || '') + '</i>' + esc(CATS[k].label) + '</button>'; });
   h += '<button class="chip free' + (st.free ? ' on' : '') + '" data-k="free">Free</button>';
   h += '<button class="chip picks' + (st.mine ? ' on' : '') + '" data-k="mine">&#9829; My picks' + (n ? ' (' + n + ')' : '') + '</button>';
+  h += '<button class="chip been' + (st.been ? ' on' : '') + '" data-k="been">&#10003; Been there (' + nBeen + ')</button>';
   $('chips').innerHTML = h;
 }
 $('chips').addEventListener('click', e => {
   const b = e.target.closest('.chip'); if (!b) return; const k = b.dataset.k;
-  if (k === 'all') { st.cat = 'all'; st.holiday = st.free = st.mine = false; }
+  if (k === 'all') { st.cat = 'all'; st.holiday = st.free = st.mine = st.been = false; }
   else if (k === 'holiday') st.holiday = !st.holiday;
   else if (k === 'free') st.free = !st.free;
   else if (k === 'mine') st.mine = !st.mine;
+  else if (k === 'been') st.been = !st.been;
   else st.cat = (st.cat === k.slice(2)) ? 'all' : k.slice(2);
   refresh();
 });
@@ -397,7 +405,7 @@ function openItem(id, fly) {
   const gm = a.ll ? 'https://www.google.com/maps/search/?api=1&query=' + a.ll[0] + ',' + a.ll[1] : 'https://www.google.com/maps/search/' + encodeURIComponent(short(a.t) + ' New York');
   const gmq = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(short(a.t) + (a.addr ? ', ' + a.addr : '') + ', ' + (a.area || 'New York'));
   let h = '<button class="back" id="dback">&larr; Back to the list</button><div class="dbody">';
-  h += '<div class="tags"><span class="tag cat" style="background:' + col(a) + '">' + emo(a) + ' ' + esc((CATS[a.c] || {}).label || '') + '</span>' + costTag(a) + (a.when ? '<span class="tag">' + esc(a.when) + '</span>' : '') + '</div>';
+  h += '<div class="tags"><span class="tag cat" style="background:' + col(a) + '">' + emo(a) + ' ' + esc((CATS[a.c] || {}).label || '') + '</span>' + costTag(a) + (a.when ? '<span class="tag">' + esc(a.when) + '</span>' : '') + (a.been ? '<span class="tag beenhere">&#10003; Lidiya has been here' + (a.again ? ', would go again' : '') + '</span>' : '') + '</div>';
   h += '<h2>' + esc(a.t) + '</h2>';
   h += '<div class="where"><b>' + esc((a.area || '').replace(/, (Manhattan|Brooklyn|Queens)$/, ', $1')) + '</b>' + (a.addr ? '<br>' + esc(a.addr) : '') + '</div>';
   if (a.llx) h += '<div class="approx">The exact spot is not pinned yet, so this marker sits in the neighbourhood.</div>';
