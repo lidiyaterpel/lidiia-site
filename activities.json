@@ -3438,7 +3438,8 @@
     -73.977
    ],
    "kw": "saks fifth avenue holiday light show rockefeller",
-   "been": true
+   "been": true,
+   "added": "2026-12-23"
   },
   {
    "t": "Union Square Holiday Market",
@@ -3461,7 +3462,8 @@
     40.7359,
     -73.9906
    ],
-   "kw": "union square holiday market chocolate dumplings fries crepe cookie christmas park"
+   "kw": "union square holiday market chocolate dumplings fries crepe cookie christmas park",
+   "added": "2026-12-23"
   },
   {
    "t": "New York Public Library: the Christmas tree inside",
@@ -3485,7 +3487,8 @@
     40.7532,
     -73.9822
    ],
-   "kw": "christmas library bryant park public tree marble halls hogwarts magical rockefeller hotel pierre lotte palace waldorf"
+   "kw": "christmas library bryant park public tree marble halls hogwarts magical rockefeller hotel pierre lotte palace waldorf",
+   "added": "2026-12-23"
   },
   {
    "t": "Woolworth Building: Christmas tour",
@@ -3507,7 +3510,8 @@
     40.7126,
     -74.008
    ],
-   "kw": "woolworth building tour christmas architecture"
+   "kw": "woolworth building tour christmas architecture",
+   "added": "2026-12-23"
   },
   {
    "t": "The Floating Christmas Tree in Jersey City",
@@ -3530,7 +3534,8 @@
     40.7268,
     -74.0338
    ],
-   "kw": "jersey christmas tree newport path floating"
+   "kw": "jersey christmas tree newport path floating",
+   "added": "2026-12-23"
   },
   {
    "t": "Project 91: New Year's Eve in an old bank vault",
@@ -3551,7 +3556,8 @@
     40.7099,
     -73.9622
    ],
-   "kw": "vault party williamsburgh savings bank chromeo nye"
+   "kw": "vault party williamsburgh savings bank chromeo nye",
+   "added": "2026-12-23"
   },
   {
    "t": "Peacock Alley at the Waldorf Astoria",
@@ -3573,7 +3579,8 @@
     40.7565,
     -73.9743
    ],
-   "kw": "peacock alley waldorf astoria cocktails piano date night"
+   "kw": "peacock alley waldorf astoria cocktails piano date night",
+   "added": "2026-12-23"
   },
   {
    "t": "Emilio's Ballato: the Nolita red sauce classic",
@@ -3594,7 +3601,8 @@
     40.7247,
     -73.9946
    ],
-   "kw": "emilios ballato italian restaurant"
+   "kw": "emilios ballato italian restaurant",
+   "added": "2026-12-23"
   },
   {
    "t": "ÓOL Taller de Cacao: the cacao cafe",
@@ -3615,7 +3623,8 @@
     40.7234,
     -74
    ],
-   "kw": "cacao chocolate hot taller"
+   "kw": "cacao chocolate hot taller",
+   "added": "2026-12-23"
   },
   {
    "t": "Porto Rico Importing Co: coffee in an old bakery",
@@ -3636,7 +3645,8 @@
     40.7298,
     -74.0003
    ],
-   "kw": "coffee porto rico importing bleecker"
+   "kw": "coffee porto rico importing bleecker",
+   "added": "2026-12-23"
   },
   {
    "t": "The Drama Book Shop",
@@ -3657,7 +3667,8 @@
     40.7541,
     -73.9915
    ],
-   "kw": "bookshop drama book shop theater plays"
+   "kw": "bookshop drama book shop theater plays",
+   "added": "2026-12-23"
   },
   {
    "t": "The Surrogate's Court: a Beaux-Arts hall",
@@ -3679,7 +3690,8 @@
     -74.0045
    ],
    "kw": "surrogates court beaux-arts architecture",
-   "been": true
+   "been": true,
+   "added": "2026-12-23"
   },
   {
    "t": "Christmas Cottage: the oldest Christmas shop in the city",
@@ -3703,7 +3715,53 @@
    ],
    "kw": "christmas cottage ornaments baubles decorations tree bryant park fifth avenue shop ornament shop store",
    "llx": true,
-   "been": true
+   "been": true,
+   "added": "2026-12-23"
+  },
+  {
+   "t": "Times Square Wish Wall: write your wish for the New Year's Eve confetti",
+   "c": "events",
+   "area": "Times Square, Manhattan",
+   "addr": "Times Square (Duffy Square)",
+   "note": "Volunteers throw the confetti over Times Square at midnight, and some of the pieces carry wishes from people all over the world. Until December 29 you can write yours on the square for free, from 11am to 8pm, closed December 25. You can also send one online through the Times Square Alliance until December 26.",
+   "price": "free",
+   "posts": [
+    "DhS7OWGuMVC"
+   ],
+   "src": "",
+   "status": "open",
+   "with": "",
+   "when": "Until December 29",
+   "cost": "free",
+   "holiday": true,
+   "ll": [
+    40.758,
+    -73.9855
+   ],
+   "added": "2026-12-25",
+   "kw": "confetti wish new year times square nye midnight"
+  },
+  {
+   "t": "Friend of a Farmer: farm-to-table comfort food on the Upper West Side",
+   "c": "food",
+   "area": "Upper West Side, Manhattan",
+   "addr": "68 W 71st St",
+   "note": "A family-run farm-to-table restaurant, open since 1986 at its original Gramercy spot. It has a cozy country feel with wooden beams, and the saved post is their holiday season thank you.",
+   "price": "approx. $30 per person",
+   "posts": [
+    "DhWSt2LRNva"
+   ],
+   "src": "",
+   "status": "open",
+   "with": "",
+   "when": "",
+   "cost": "paid",
+   "ll": [
+    40.77625,
+    -73.97879
+   ],
+   "added": "2026-12-25",
+   "kw": "farm to table brunch restaurant cozy holiday"
   }
  ],
  "noembed": [

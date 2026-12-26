@@ -115,6 +115,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pin.been .bub::after{content:'\2713';position:absolute;right:-7px;bottom:-5px;width:17px;height:17px;border-radius:50%;background:#15803d;color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;border:2px solid #fff;transform:rotate(45deg)}
 .bub{position:relative}
 .chip.been.on{background:#15803d;color:#fff;border-color:#15803d}
+.tag.newtag,em.newtag{background:#e0245e;color:#fff;font-style:normal;font-weight:800;font-size:10.5px;padding:1px 6px;border-radius:99px}
 .tag.beenhere{background:#dcfce7;color:#14532d}
 .pin:hover{z-index:9}
 .pin:hover .lbl{display:block}
@@ -249,6 +250,7 @@ function matches(a) {
   if (st.q) { const h = (a.t + ' ' + (a.area || '') + ' ' + (a.note || '') + ' ' + (a.addr || '') + ' ' + (a.kw || '') + ' ' + ((CATS[a.c] || {}).label || '')).toLowerCase(); if (!st.q.split(/\s+/).filter(Boolean).every(w => h.includes(w))) return false; }
   return true;
 }
+const isNew = a => a.added && (Date.now() - new Date(a.added + 'T00:00:00')) / 864e5 < 3;
 function costTag(a) {
   if (a.cost === 'free') return '<span class="tag free">Free</span>';
   if (a.cost === 'paid') return '<span class="tag paid">' + esc(a.price || 'Paid') + '</span>';
@@ -371,7 +373,7 @@ $('jump').addEventListener('click', e => { const b = e.target.closest('.chip'); 
 /* ---- list ---- */
 function rowHtml(a) {
   const sub = [a.area ? a.area.replace(/, (Manhattan|Brooklyn|Queens)$/, '') : '', a.cost === 'free' ? 'Free' : (a.cost === 'paid' && a.price ? a.price : '')].filter(Boolean).join(' · ');
-  return '<div class="row' + (st.sel === a.id ? ' on' : '') + '" data-id="' + a.id + '" role="button" tabindex="0"><div class="tile" style="background:' + col(a) + '">' + emo(a) + '</div><div class="rt"><b>' + esc(short(a.t)) + '</b><span>' + esc(sub) + '</span></div><button class="hb' + (picked.has(a.id) ? ' on' : '') + '" data-h="' + a.id + '" aria-label="Add to my picks">&#9829;</button></div>';
+  return '<div class="row' + (st.sel === a.id ? ' on' : '') + '" data-id="' + a.id + '" role="button" tabindex="0"><div class="tile" style="background:' + col(a) + '">' + emo(a) + '</div><div class="rt"><b>' + (isNew(a) ? '<em class="newtag">NEW</em> ' : '') + esc(short(a.t)) + '</b><span>' + esc(sub) + '</span></div><button class="hb' + (picked.has(a.id) ? ' on' : '') + '" data-h="' + a.id + '" aria-label="Add to my picks">&#9829;</button></div>';
 }
 function renderList() {
   const box = $('plist');
@@ -431,7 +433,7 @@ function openItem(id, fly) {
   const gm = a.ll ? 'https://www.google.com/maps/search/?api=1&query=' + a.ll[0] + ',' + a.ll[1] : 'https://www.google.com/maps/search/' + encodeURIComponent(short(a.t) + ' New York');
   const gmq = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(short(a.t) + (a.addr ? ', ' + a.addr : '') + ', ' + (a.area || 'New York'));
   let h = '<button class="back" id="dback">&larr; Back to the list</button><div class="dbody">';
-  h += '<div class="tags"><span class="tag cat" style="background:' + col(a) + '">' + emo(a) + ' ' + esc((CATS[a.c] || {}).label || '') + '</span>' + costTag(a) + (a.when ? '<span class="tag">' + esc(a.when) + '</span>' : '') + (a.been ? '<span class="tag beenhere">&#10003; Lidiya has been here' + (a.again ? ', would go again' : '') + '</span>' : '') + '</div>';
+  h += '<div class="tags"><span class="tag cat" style="background:' + col(a) + '">' + emo(a) + ' ' + esc((CATS[a.c] || {}).label || '') + '</span>' + costTag(a) + (isNew(a) ? '<span class="tag newtag">NEW</span>' : '') + (a.when ? '<span class="tag">' + esc(a.when) + '</span>' : '') + (a.been ? '<span class="tag beenhere">&#10003; Lidiya has been here' + (a.again ? ', would go again' : '') + '</span>' : '') + '</div>';
   h += '<h2>' + esc(a.t) + '</h2>';
   h += '<div class="where"><b>' + esc((a.area || '').replace(/, (Manhattan|Brooklyn|Queens)$/, ', $1')) + '</b>' + (a.addr ? '<br>' + esc(a.addr) : '') + '</div>';
   if (a.llx) h += '<div class="approx">The exact spot is not pinned yet, so this marker sits in the neighbourhood.</div>';

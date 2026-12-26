@@ -87,6 +87,7 @@ h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:12px 0 10px;letter-spa
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;padding:8px 0 40px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;transition:.15s}
+.newbadge{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;background:#e0245e;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.04em;vertical-align:1px}
 .beenbadge{display:inline-block;margin:4px 0 0;padding:2px 9px;border-radius:99px;background:#dcfce7;color:#14532d;font-size:12px;font-weight:700}
 .beenbadge[hidden]{display:none}
 .chip.beenchip.on{background:#15803d;border-color:#15803d;color:#fff}
@@ -395,6 +396,7 @@ async function saveFlags(a, patch) {
   const p = await fetch(url, { method: 'PUT', headers: H, body: JSON.stringify({ message: 'Mark ' + a.t + ' (visited flags)', content: b64, sha: j.sha, branch: 'main' }) });
   if (!p.ok) throw new Error('GitHub ' + p.status + (p.status === 409 ? ', try again' : ''));
 }
+const isNew = a => a.added && (Date.now() - new Date(a.added + 'T00:00:00')) / 864e5 < 3;
 function card(a) {
   const c = CATS[a.c];
   const s = st(a);
@@ -408,7 +410,7 @@ function card(a) {
     (a.yt ? '<div class="shot yt" data-yt="' + esc(a.yt) + '"></div>' :
      first ? '<div class="shot" data-code="' + esc(first) + '"></div>' :
       (a.posts || []).length ? '<a class="shot none" target="_blank" rel="noopener" href="https://www.instagram.com/p/' + a.posts[0] + '/?hl=en">Watch on Instagram &rarr;</a>' : '') +
-    '<div class="cat" style="color:' + c.color + '"><i style="background:' + c.color + '"></i>' + c.label + '</div>' +
+    '<div class="cat" style="color:' + c.color + '"><i style="background:' + c.color + '"></i>' + c.label + (isNew(a) ? ' <span class="newbadge">NEW</span>' : '') + '</div>' +
     '<h3>' + esc(a.t) + '</h3>' +
     '<div class="meta">' + (a.area ? '<span>📍 ' + esc(a.area) + '</span>' : '') +
       (a.addr ? '<span>' + esc(a.addr) + '</span>' : '') + '</div>' +
@@ -482,7 +484,7 @@ function matches(a) {
 function render() {
   const list = DATA.filter(matches);
   const g = el('grid');
-  if (!cardEls.size) DATA.forEach(a => { const d = card(a); cardEls.set(a.id, d); g.appendChild(d); });
+  if (!cardEls.size) [...DATA].sort((x, y) => (isNew(y) ? y.added : '').localeCompare(isNew(x) ? x.added : '')).forEach(a => { const d = card(a); cardEls.set(a.id, d); g.appendChild(d); });
   const shown = new Set(list.map(a => a.id));
   cardEls.forEach((d, id) => {
     d.hidden = !shown.has(id);
