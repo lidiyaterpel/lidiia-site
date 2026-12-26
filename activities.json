@@ -3442,30 +3442,6 @@
    "added": "2026-12-23"
   },
   {
-   "t": "Union Square Holiday Market",
-   "c": "events",
-   "area": "Union Square, Manhattan",
-   "addr": "9 Union Square, 14th St & Broadway",
-   "note": "Last day is December 24. Free to walk in, food stalls are extra: hot chocolate about $8, crispy dumplings $14.50, truffle fries $15.",
-   "price": "stalls extra",
-   "posts": [
-    "DhIoHzWu_pG",
-    "Dg2YrM2BbcF"
-   ],
-   "src": "",
-   "status": "open",
-   "with": "",
-   "when": "",
-   "holiday": true,
-   "cost": "free",
-   "ll": [
-    40.7359,
-    -73.9906
-   ],
-   "kw": "union square holiday market chocolate dumplings fries crepe cookie christmas park",
-   "added": "2026-12-23"
-  },
-  {
    "t": "New York Public Library: the Christmas tree inside",
    "c": "art",
    "area": "Bryant Park, Manhattan",
