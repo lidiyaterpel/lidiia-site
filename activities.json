@@ -2324,7 +2324,8 @@
    "ll": [
     40.7493,
     -73.9814
-   ]
+   ],
+   "been": true
   },
   {
    "t": "The Met Cloisters: pay what you wish",
@@ -3609,7 +3610,7 @@
    "cost": "paid",
    "ll": [
     40.7234,
-    -74.0
+    -74
    ],
    "kw": "cacao chocolate hot taller"
   },
