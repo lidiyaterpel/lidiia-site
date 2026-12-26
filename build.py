@@ -87,6 +87,9 @@ h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:12px 0 10px;letter-spa
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;padding:8px 0 40px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;transition:.15s}
+.beenbadge{display:inline-block;margin:4px 0 0;padding:2px 9px;border-radius:99px;background:#dcfce7;color:#14532d;font-size:12px;font-weight:700}
+.beenbadge[hidden]{display:none}
+.chip.beenchip.on{background:#15803d;border-color:#15803d;color:#fff}
 .card.picked{border-color:#e0245e;box-shadow:0 0 0 2px rgba(224,36,94,.14),var(--shadow)}
 .card[hidden]{display:none}
 .shot{display:block;height:420px;margin:-18px -18px 2px;overflow:hidden;border-radius:15px 15px 0 0;background:#f1ece4;border-bottom:1px solid var(--line)}
@@ -315,7 +318,7 @@ const MAIL = "__MAIL__";
 const WA   = "__WA__";     // digits only, empty means let the sender choose
 const SMS  = "__PHONE__";  // E.164, empty means let the sender choose
 const picked = new Set();
-let activeCat = null, onlyPicked = false, onlyFree = false, query = '';
+let activeCat = null, onlyPicked = false, onlyFree = false, onlyBeen = false, query = '';
 
 const el = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -342,6 +345,10 @@ const fr = document.createElement('button');
 fr.className = 'chip free'; fr.id = 'onlyFree'; fr.textContent = 'Free';
 fr.onclick = () => { onlyFree = !onlyFree; render(); };
 chips.appendChild(fr);
+const bn = document.createElement('button');
+bn.className = 'chip beenchip'; bn.id = 'onlyBeen';
+bn.onclick = () => { onlyBeen = !onlyBeen; render(); };
+chips.appendChild(bn);
 Object.entries(CATS).forEach(([k, v]) => {
   const b = document.createElement('button');
   b.className = 'chip'; b.dataset.cat = k;
@@ -370,6 +377,24 @@ function costBadge(a) {
   return '<div class="tagprice ' + (a.cost || 'check') + '">' + word + (a.price ? ' · ' + esc(a.price) : '') + '</div>';
 }
 
+const OWNER = (() => { const q = /[?&]owner\b/.test(location.search); try { if (q) localStorage.setItem('lt_owner', '1'); return localStorage.getItem('lt_owner') === '1'; } catch (e) { return q; } })();
+async function saveFlags(a, patch) {
+  let tok = ''; try { tok = localStorage.getItem('lt_gh') || ''; } catch (e) {}
+  if (!tok) { tok = (prompt('Owner mode. Paste your GitHub token (it stays only in this browser):') || '').trim(); if (!tok) throw new Error('no token'); try { localStorage.setItem('lt_gh', tok); } catch (e) {} }
+  const H = { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json' };
+  const url = 'https://api.github.com/repos/lidiyaterpel/lidiia-site/contents/activities.json';
+  const r = await fetch(url + '?ref=main', { headers: H, cache: 'no-store' });
+  if (!r.ok) { if (r.status === 401 || r.status === 403 || r.status === 404) { try { localStorage.removeItem('lt_gh'); } catch (e) {} } throw new Error('GitHub ' + r.status + ', token rejected?'); }
+  const j = await r.json();
+  const txt = new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g, '')), c => c.charCodeAt(0)));
+  const d = JSON.parse(txt), it = d.items.find(x => x.t === a.t);
+  if (!it) throw new Error('place not found in data');
+  Object.keys(patch).forEach(k => { if (patch[k]) it[k] = true; else delete it[k]; });
+  const out = JSON.stringify(d, null, 1);
+  const b64 = btoa(Array.from(new TextEncoder().encode(out), x => String.fromCharCode(x)).join(''));
+  const p = await fetch(url, { method: 'PUT', headers: H, body: JSON.stringify({ message: 'Mark ' + a.t + ' (visited flags)', content: b64, sha: j.sha, branch: 'main' }) });
+  if (!p.ok) throw new Error('GitHub ' + p.status + (p.status === 409 ? ', try again' : ''));
+}
 function card(a) {
   const c = CATS[a.c];
   const s = st(a);
@@ -389,11 +414,13 @@ function card(a) {
       (a.addr ? '<span>' + esc(a.addr) + '</span>' : '') + '</div>' +
     statusBadge(a) +
     costBadge(a) +
+    '<div class="beenbadge" hidden></div>' +
     '<p class="note">' + esc(a.note) + '</p>' +
     '<button class="more" hidden>More</button>' +
     (a.src ? '<p class="src">' + esc(a.src) + '</p>' : '') +
     '<div class="cardfoot">' + posts +
       '<a class="lnk" target="_blank" rel="noopener" href="' + mapsUrl(a) + '">Map</a>' +
+      (OWNER ? '<button class="lnk beenbtn"></button>' : '') +
       '<button class="pickbtn" aria-pressed="' + picked.has(a.id) + '">' + (picked.has(a.id) ? '♥ Saved' : '♡ Save') + '</button>' +
     '</div>';
   const pb = d.querySelector('.pickbtn');
@@ -402,6 +429,13 @@ function card(a) {
     pb.classList.remove('pop'); void pb.offsetWidth; if (picked.has(a.id)) pb.classList.add('pop');
     if (picked.has(a.id) && window.nycFx) nycFx(pb);
     render();
+  };
+  const ob = d.querySelector('.beenbtn');
+  if (ob) ob.onclick = async () => {
+    ob.disabled = true;
+    try { const nv = !a.been; await saveFlags(a, nv ? { been: true } : { been: false, again: false }); if (nv) a.been = true; else { delete a.been; delete a.again; } render(); }
+    catch (e) { alert('Could not save: ' + e.message); }
+    ob.disabled = false;
   };
   const note = d.querySelector('.note'), more = d.querySelector('.more');
   more.onclick = () => { more.textContent = d.classList.toggle('open') ? 'Less' : 'More'; };
@@ -439,6 +473,7 @@ function matches(a) {
   if (activeCat && (activeCat === 'holiday' ? !a.holiday : a.c !== activeCat)) return false;
   if (onlyPicked && !picked.has(a.id)) return false;
   if (onlyFree && a.cost !== 'free') return false;
+  if (onlyBeen) { if (!a.been) return false; } else if (a.been && !a.again) return false;
   if (!query) return true;
   const hay = (a.t + ' ' + a.area + ' ' + a.addr + ' ' + a.note + ' ' + a.price + ' ' + (a.cost || '') + ' ' + (a.src || '') + ' ' + (a['with'] || '') + ' ' + (a.kw || '') + ' ' + CATS[a.c].label).toLowerCase();
   return query.toLowerCase().split(/\s+/).filter(Boolean).every(w => hay.includes(w));
@@ -455,6 +490,9 @@ function render() {
     const pbtn = d.querySelector('.pickbtn');
     pbtn.textContent = picked.has(id) ? '♥ Saved' : '♡ Save';
     pbtn.setAttribute('aria-pressed', picked.has(id));
+    const A = DATA.find(x => x.id === id);
+    const bb = d.querySelector('.beenbadge'); bb.hidden = !A.been; bb.textContent = '\u2713 Been here' + (A.again ? ', would go again' : '');
+    const ob = d.querySelector('.beenbtn'); if (ob) ob.textContent = A.been ? '\u2713 Been (undo)' : 'Mark as been';
   });
   el('empty').style.display = list.length ? 'none' : '';
   el('empty').textContent = 'Nothing matches. Try another search.';
@@ -462,6 +500,8 @@ function render() {
   document.querySelectorAll('#chips .chip').forEach(b => b.classList.toggle('on', b.dataset.cat === activeCat));
   el('onlyPicked').classList.toggle('on', onlyPicked);
   el('onlyFree').classList.toggle('on', onlyFree);
+  el('onlyBeen').classList.toggle('on', onlyBeen);
+  el('onlyBeen').textContent = '\u2713 Been there (' + DATA.filter(x => x.been).length + ')';
   remember();
   el('pn').textContent = picked.size;
   el('onlyPicked').textContent = '♥ My list' + (picked.size ? ' (' + picked.size + ')' : '');
